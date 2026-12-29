@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Crema Editor</title>
+<title>WALDORF CREMA EDITOR by xrcst</title>
 <style>
 :root{color-scheme:dark;--case:#9e7f73;--case2:#816354;--bg:#1f2123;--pan:#26282a;--pan2:#34373a;--line:#55585a;--ink:#f1ece8;--mut:#c4b1a7;--cream:#e4d6cb;--cocoa:#b08f81;--led:#e59745;--onled:#1f1510;--bad:#ff8c84;--ac:var(--cream)}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(var(--case),var(--case2)) fixed;min-height:100vh;color:var(--ink);font:14px/1.4 system-ui,-apple-system,sans-serif}
@@ -28,7 +28,20 @@ section h2{font-size:14px;margin:0 0 12px;color:var(--ink);font-weight:600;displ
 .k.s{width:62px}.k.s svg{width:38px;height:38px}.k.s .l{color:#d3ab98;font-size:11.5px;line-height:1.2}.k.s .v{font-size:11.5px}
 .wrap{overflow-x:auto}.unit{width:1290px;margin:auto;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px #0006}.face{position:relative;height:628px;background:linear-gradient(#303335,#232527)}.lip{height:46px;background:linear-gradient(#a88a7d,#8f7063)}
 .face>*{position:absolute}.box{border:1px solid #c9c2bd;border-radius:3px;pointer-events:none}.ttl{font-size:14px;color:var(--ink);border-bottom:1px solid #c9c2bd;padding-bottom:1px}
-.ttl.lnk{background:none;border:0;border-bottom:1px solid #c9c2bd;border-radius:0;padding:0 0 1px;font-family:inherit;font-size:14px;color:var(--ink);cursor:pointer;text-align:left;min-height:0}.ttl.lnk:hover,.ttl.lnk:focus-visible{text-decoration:underline}.rule{height:1px;background:#c9c2bd}.face svg.env{pointer-events:none;overflow:visible}
+.ttl.lnk{background:none;border:0;border-bottom:1px solid #c9c2bd;border-radius:0;padding:0 0 1px;font-family:inherit;font-size:14px;color:var(--ink);cursor:pointer;text-align:left;min-height:0}.ttl.lnk:hover,.ttl.lnk:focus-visible{text-decoration:underline}.rule{height:1px;background:#c9c2bd}.silk{pointer-events:none;transform:translateX(-50%);white-space:nowrap;font-size:10px;letter-spacing:.4px;color:#bdb6b0;line-height:13px}.pbtn{width:44px;height:28px;padding:0;border:1px solid #050505;border-radius:4px;background:linear-gradient(#2e3032,#161718 60%,#0e0f10);box-shadow:inset 0 1px 0 rgba(255,255,255,.09),inset 0 -2px 3px rgba(0,0,0,.6),0 3px 6px rgba(0,0,0,.55);cursor:pointer;transition:filter .15s,transform .05s}
+.pbtn[aria-disabled]{cursor:default}.pbtn:not([aria-disabled]):hover{filter:brightness(1.5)}.pbtn:not([aria-disabled]):active{transform:translateY(1px)}
+.pbtn.red{background:radial-gradient(ellipse at 50% 45%,#ffd2b8 0,#ff6a3d 22%,#e5170f 55%,#8e0a06 100%);box-shadow:0 0 16px 2px rgba(255,45,20,.55),0 0 40px rgba(255,40,10,.25),inset 0 0 6px rgba(255,220,200,.35)}
+.pbtn.amber{background:radial-gradient(ellipse at 50% 45%,#fff6c8 0,#ffd04a 25%,#f39a0c 60%,#9a5800 100%);box-shadow:0 0 16px 2px rgba(255,170,20,.5),0 0 40px rgba(255,150,0,.22),inset 0 0 6px rgba(255,240,200,.4)}
+.plab{pointer-events:none;transform:translateX(-50%);white-space:nowrap;font:600 13px/16px 'Avenir Next Condensed','Arial Narrow',sans-serif;letter-spacing:.3px;color:#e9e3dd}.plab span{color:#c9a588}
+.pframe{border:1px solid #c9a588;border-radius:3px;pointer-events:none}
+.selknob{width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#fff 0,#e9e7e4 35%,#b9b6b2 100%);box-shadow:0 4px 10px rgba(0,0,0,.6),inset 0 -3px 5px rgba(0,0,0,.18);pointer-events:none}
+.brand{pointer-events:none;font:200 34px/1 'Avenir Next','Helvetica Neue',sans-serif;letter-spacing:2px;color:#ece6e0}.brand small{display:block;font-size:11px;letter-spacing:3.5px;margin:3px 0 0 38px;color:#cfc8c1}
+.ttl{text-transform:uppercase;letter-spacing:.8px}
+.screw{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#3a3c3e,#161718 70%);box-shadow:inset 0 1px 2px rgba(0,0,0,.9),0 1px 0 rgba(255,255,255,.07);pointer-events:none}
+.screw::before,.screw::after{content:'';position:absolute;left:3px;top:6px;width:8px;height:2px;background:#060606;border-radius:1px}.screw::after{transform:rotate(90deg)}
+.lip{position:relative}.xlogo{position:absolute;right:42px;top:6px;font:800 italic 26px/34px 'Avenir Next','Helvetica Neue',sans-serif;letter-spacing:1px;color:#7f6458;text-shadow:0 1px 0 rgba(255,255,255,.22),0 -1px 0 rgba(0,0,0,.25)}
+h1 small{font-size:.55em;font-weight:400;letter-spacing:.5px;opacity:.65;margin-left:4px}
+.face svg.env{pointer-events:none;overflow:visible}
 .oled{background:#0b0d0f;border:1px solid #55585a;border-radius:4px;padding:10px 14px;color:var(--cream);font-family:ui-monospace,Menlo,monospace}.oled b{display:block;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.face select,.face .seg button{min-height:28px;padding:3px 8px;font-size:13px}
 .list{height:56vh;overflow:auto;border:1px solid var(--line);border-radius:6px;background:var(--bg)}.list.over{outline:2px dashed var(--led);outline-offset:-2px}
 .it{display:grid;grid-template-columns:42px 1fr auto auto;gap:8px;padding:6px 10px;border-bottom:1px solid var(--pan2);cursor:grab;user-select:none;align-items:baseline}.it small{color:var(--mut)}.it[aria-selected=true]{background:#5a463d}
@@ -39,10 +52,10 @@ pre{font:12px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wra
 .note{color:var(--mut);max-width:70ch;margin:0 0 10px}label.c{display:inline-flex;gap:6px;align-items:center;color:var(--mut)}label.c input{min-height:0}
 .warn{margin-top:8px;padding:4px 10px;border-left:3px solid #e0a040;background:rgba(224,160,64,.12);color:#f0c070;font-size:13px}
 </style></head><body>
-<header><div class="row"><h1>Crema Editor</h1>
+<header><div class="row"><h1>WALDORF CREMA EDITOR <small>by xrcst</small></h1>
 <button id="conn">Connect MIDI</button><select id="port" aria-label="Device"><option value="">No device</option></select>
-<button id="get" disabled title="Read the sound from the Crema now">Read now</button><label class="c" title="Read the sound from the Crema at this interval to pick up dial moves on the unit. Each read makes the Crema send the whole sound; raise the interval if notes drop."><input type="checkbox" id="auto">Auto read every</label><input type="number" id="every" min="0.2" max="60" step="0.1" aria-label="Seconds between automatic reads" style="width:4.5em"><span class="u">s</span><button id="send" disabled>Send sound</button>
-<label class="c" title="Edits go to the Crema, and knobs you turn on the Crema show up here"><input type="checkbox" id="live" checked>Live, both ways</label><span class="sp"></span>
+<button id="get" disabled title="Read the sound from the Crema now">Read now</button><label class="c" title="Read the sound from the Crema at this interval to pick up dial moves on the unit. Each read makes the Crema send the whole sound; raise the interval if notes drop."><input type="checkbox" id="auto">Auto read</label><input type="number" id="every" min="0.2" max="60" step="0.1" aria-label="Seconds between automatic reads" style="width:4.5em"><span class="u">s</span><button id="send" disabled>Send sound</button>
+<label class="c" title="Edits go to the Crema, and knobs you turn on the Crema show up here"><input type="checkbox" id="live" checked>Live</label><span class="sp"></span>
 <button id="undo" disabled>Undo</button><button id="redo" disabled>Redo</button>
 <button id="open">Open .syx</button><button id="save">Save .syx</button><input type="file" id="file" accept=".syx" multiple hidden></div>
 <div class="row" style="margin-top:8px"><input id="name" maxlength="23" aria-label="Sound name" spellcheck="false"><select id="cat" aria-label="Category"></select><button id="init">Init</button></div>
@@ -243,27 +256,43 @@ function panelPage(){const e=S.v.txvr<1?0:S.v.txvr<18?1:2,F=el('div',{class:'fac
  const line=(d,x,y,w,h_)=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('class','env');s.setAttribute('viewBox',`0 0 ${w} ${h_}`);s.setAttribute('width',w);s.setAttribute('height',h_);s.innerHTML=`<path d="${d}" fill="none" stroke="#8a8480" stroke-width="1.3"/>`;put(s,x,y)};
  box(16,34,446,574);box(474,34,266,574);box(752,262,430,346);
  line('M0 0L52 34',94,112,52,34);line('M0 0L52 34',552,112,52,34);
+ /* Printed panel art, copied from the unit: envelope curves (ADSR for Texture, AD for Lines) and the connector labels along the top edge. Decoration only. */
+ line('M100 405L200 256C211 300 236 338 282 338L316 338C330 338 338 388 380 388',0,0,460,420);
+ line('M156 108L176 90H278',0,0,300,140);
+ line('M562 452L628 276C640 315 680 330 735 330',0,0,760,470);
+ const sk=(t,x,y)=>{const d=put(el('div',{class:'silk'}),x,y);d.innerHTML=t;return d};
+ sk('Out',127,1);sk('In',287,1);line('M0 0H194',111,14,194,1);sk('MIDI',225,16);
+ sk('<svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3.6 3.4A4 4 0 1 0 8.4 3.4M6 1.2V6"/></svg> &rarr; On',445,1);sk('USB C',575,1);
+ sk('<svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 9V6.5A4 4 0 0 1 10 6.5V9M1.6 7.2H3.4V10.4H1.6ZM8.6 7.2H10.4V10.4H8.6Z"/></svg>',952,1);
+ sk('R',1050,1);sk('L',1152,1);line('M0 0H144',1029,14,144,1);sk('AUDIO OUT',1103,16);
  ttl('Texture',30,44,'Texture');K('txvr','Type',26,80,0);
  K(['ton1','wtp3','fmo4'][e],'Variation',130,112,1);K(['ade1','ani3','fan4'][e],'Animate',262,80);
  const envs=[['Amp']],E=e===0?['att1','dec1','sus1','rel1']:e===1?{Amp:['atk3','dec3','sus3','rel3'],Wave:['wat3','wdc3','wsu3','wrl3'],Filter:['fat3','fdc3','fsu3','frl3']}[envSel]||['atk3','dec3','sus3','rel3']:envSel!=='Amp'?['fma4','fmd4','fms4','fmr4']:['fat4','fdc4','fsu4','frl4'];
  K(e===0?'pde1':e===1?(envSel==='Filter'?'fam3':'wam3'):'fme4','Depth',368,132);
- K(E[0],'Attack',24,236);k(['oct1','sem3','fsm4'][e],'Pitch',102,254);K(E[1],'Decay',166,318);K(E[2],'Sustain',262,236);K(E[3],'Release',368,318);
+ K(E[0],'Attack',24,236);k(['oct1','sem3','fsm4'][e],'Pitch',34,335);K(E[1],'Decay',166,318);K(E[2],'Sustain',262,236);K(E[3],'Release',368,318);
  if(e)put(seg(e===1?[['Amp','Amp env'],['Wave','Wave env'],['Filter','Filter env']]:[['Amp','Amp env'],['Mod','Mod env']],e===2&&envSel!=='Amp'?'Mod':envSel,v=>envSel=v),30,426);
  rule(28,474,422);ttl('Ensemble',30,482,'Texture');K(['eam1','ens3','fen4'][e],'Amount',34,508);k(['emo1','enm3','fem4'][e],'Type',116,524);
  K(['lav1','lav3','lav4'][e],'Volume',296,508,0);k('txpn','Pan',380,524);
  ttl('Lines',488,44,'Lines');K('ton2','Shape',484,80,0);k('wav2','Wave',662,56);K(varSel,'Variation',588,112,1);
  const vs=el('select',{'aria-label':'What Variation controls','data-id':'varsel',onchange:()=>{varSel=vs.value;render()}},...[['det2','Detune'],['trm2','Tremolo'],['vib2','Vibrato'],['pwm2','PWM']].map(o=>el('option',{value:o[0]},o[1])));vs.value=varSel;put(vs,586,210,92);
- K('att2','Attack',484,256);k('oct2','Pitch',562,274);K('dec2','Decay',588,346);k('env2','Env mode',670,362);rule(486,474,242);K('lav2','Volume',520,508,0);k('lnpn','Pan',604,524);
+ K('att2','Attack',484,256);k('oct2','Pitch',494,355);K('dec2','Decay',588,346);k('env2','Env mode',670,362);rule(486,474,242);K('lav2','Volume',520,508,0);k('lnpn','Pan',604,524);
  const o=el('div',{class:'oled'},el('b',{},S.name),el('span',{},CATS[S.cat]||''));put(o,752,44,300);
- const nav=el('div',{class:'row',style:'gap:8px'});put(nav,752,146,400);const go=t=>nav.append(el('button',{onclick:()=>{tab=t;render()}},{Texture:'Texture details',Lines:'Lines details',Effects:'All effects',Sequencer:'Arp and seq',Librarian:'Presets',Settings:'Settings'}[t]));
- ['Texture','Lines','Effects','Sequencer','Librarian','Settings'].forEach(go);
- const fx=FXK[S.v.fxt1];ttl('Effect',766,272,'Effects');const ty=pick('fxt1','Type',[0,1,2,3,4,5,8]).querySelector('select');put(ty,822,268,86);
+ /* Panel buttons as on the unit; the ones with a matching tab open it. Lit caps copy the photo of the unit. */
+ const pb=(x,y,c,l,sub,to)=>{const b=put(el('button',{class:'pbtn '+c,'aria-label':l+(sub?' '+sub:''),title:to?'Open the '+to+' tab':l+' (on the unit only)',tabindex:to?0:-1,onclick:()=>{if(to){tab=to;render()}}}),x-22,y-14);if(!to)b.setAttribute('aria-disabled','true');
+  const t=put(el('div',{class:'plab'},l),x,y+19);if(sub)t.append(el('span',{},' '+sub))};
+ pb(190,58,'red','Details','','Texture');pb(408,58,'','Mods','','Texture');line('M0 0V30',408,98,1,30);pb(620,58,'','Details','','Lines');
+ put(el('div',{class:'pframe'}),767,139,56).style.height='72px';
+ pb(795,165,'amber','Shift','');pb(881,165,'','Settings','','Settings');pb(967,165,'red','Edit','Init');pb(1053,165,'','Play','Arp/Seq','Sequencer');pb(1139,165,'','Presets','Save','Librarian');
+ put(el('div',{class:'selknob'}),1078,48);put(el('div',{class:'plab'},'Select'),1104,110);
+ put(el('div',{class:'brand'},'CREMA',el('small',{},'ENSEMBLE')),1146,52);
+ const fx=FXK[S.v.fxt1];ttl('Effect',766,272,'Effects');const ty=pick('fxt1','Type',[0,1,2,3,4,5,8]).querySelector('select');put(ty,826,268,84);
  if(fx){const nm=t=>BY[t].l;K(fx[0],'Control',758,308);k(fx[1],nm(fx[1]),836,324);K(fx[2],'Amount',758,462);k(fx[3],nm(fx[3]),836,478)}
  ttl('Shimmer',918,272,'Effects');K('rvsp','Pitch',904,308);k('rvs2','Pitch 2',980,324);K('rvsh','Amount',904,462);k('rvsm','Mode',980,478);
  ttl('Reverb',1062,272,'Effects');K('rvti','Decay',1046,308);k('rvco','Color',1118,324);K('rvdw','Amount',1046,462);k('rvmd','Mod depth',1118,478);
  for(const x of[901,1044])put(el('div',{style:'width:1px;height:290px;background:#8a8480'}),x,300);
  K('pvol','Volume',1194,308,0);K('flav','Flavour',1194,462,1);
- const u=el('div',{class:'unit'},F,el('div',{class:'lip'})),w=el('div',{class:'wrap'},u);const fit=()=>{if(w.isConnected)u.style.zoom=Math.max(.6,Math.min(1,w.clientWidth/1290))};requestAnimationFrame(fit);new ResizeObserver(fit).observe(w);return[w]}
+ [[12,12],[648,12],[1276,12],[12,616],[648,616],[1276,616]].forEach(([x,y])=>put(el('div',{class:'screw'}),x-7,y-7));
+ const u=el('div',{class:'unit'},F,el('div',{class:'lip'},el('div',{class:'xlogo'},'xrcst'))),w=el('div',{class:'wrap'},u);const fit=()=>{if(w.isConnected)u.style.zoom=Math.max(.6,Math.min(1,w.clientWidth/1290))};requestAnimationFrame(fit);new ResizeObserver(fit).observe(w);return[w]}
 const TABS={
 Panel:['',panelPage],
 Texture:['--tx',()=>{const k=S.v.txvr,o=[sec('Sound source','txvr',['txpn','Pan'],['txsd','Send to'],'flav')];
