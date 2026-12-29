@@ -1,6 +1,6 @@
 # Waldorf Crema editor — handoff
 
-**Status:** active. Editor works on the unit; live edits now go out as CC for parameters mapped on the Crema (SysEx edits cause dropouts). Waiting for Peter to try map mode and a continuous CC parameter.
+**Status:** active. Editor works on the unit; live edits go out as CC where mapped (SysEx edits cause dropouts). Firmware is decompiled (`re/work/ALL.c`); the delay already has tempo sync. Waiting for Peter to try map mode and the synced delay.
 **Updated by:** XMBP14 on 2026-12-29
 
 ## Goal
@@ -26,6 +26,7 @@ A complete web parameter editor for Peter's Waldorf Crema: live two-way editing,
 
 ## Decisions
 - Repo public, editor on Pages (owner, 2026-12-29).
+- Ghidra installed via brew for the decompile (owner, 2026-12-29).
 - Do not open the case (warranty sticker over the screws; owner). So no ROM download mode, no full flash dump, no offline edit of the CC map. Never flash a UF2.
 - The CC map cannot be read or written over MIDI: it lives in the NVS blob `globals` (namespace `default`, next to `sound-000`…`sound-359`). Mappings are made on the unit with Map CC; the editor helps with map mode.
 - Live edits during playback go through CC where mapped; SysEx is the fallback.
@@ -63,6 +64,8 @@ A complete web parameter editor for Peter's Waldorf Crema: live two-way editing,
 - `re/work/` holds everything derived from Waldorf's code (ELF, ALL.c, dis.txt, Ghidra project). It is git-ignored; never publish it.
 - Hints: BaneCow/BANE-Firmware `Notes.md` and `Functions_Map.csv` decompile the Protein firmware, same "Chutney" codebase. Copies in the scratchpad only.
 - Delay process is `FUN_42010b68`. Sync is implemented: delay samples = ratio[RatioL/R] x beat length (double at transport +0x18), ratio table at 0x3c070cb8 (0.125 ... 2.0, 1/4 = 1.0). Free time = 1 + x^2 x 79,998 samples. Both paths clamp at 79,998 samples, so long ratios at slow tempos clip.
+- 57 sound parameters are not in the manual (delay sync and ratios, compressor, EQ, chorus and phaser stages, reverb pre-delay and mod rate, FX routing, and others); all reach the unit over SysEx. FX slots accept the full type list (Compressor, EQ) though the unit offers fewer; untested on hardware. Lines has no filter parameter at all.
+- Custom firmware candidates (owner asked; none started, flashing needs Peter's yes): tremolo tempo sync, longer delay limit, exposing hidden FX types in the menus.
 - BANE found a tempo-synced tremolo path in the Protein that nothing turns on; not checked in the Crema yet.
 
 ## Protocol
