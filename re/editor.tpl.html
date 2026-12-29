@@ -99,13 +99,25 @@ const ERR={2:'invalid preset slot',3:'checksum error',4:'wrong transfer id',5:'p
 const L={acc:null,out:null,inp:null,ref:1,seq:0,sync:false,full:false,hold:false,dev:null,off:false,hot:0,miss:0,wait:null,busy:false,fast:true,dirty:new Set(),fw:'',mine:0,
  /* load on the Crema: every finished transfer pushes all parameters to the engine, and every read serialises the whole sound */
  gap:120,quiet:1000,rIdle:1000,rHot:200,follow:true,...JSON.parse(localStorage.getItem('crema.load')||'{}')};
+/* CC mappings made on the Crema (Shift+Settings > Map CC). tag -> CC number, learned from the unit's own CCs. */
+const CC={map:JSON.parse(localStorage.getItem('crema.cc')||'{}'),ch:+(localStorage.getItem('crema.ccch')||0),last:null,mapping:null,q:new Map(),t:null};
+const saveCC=()=>{localStorage.setItem('crema.cc',JSON.stringify(CC.map));localStorage.setItem('crema.ccch',CC.ch)};
+const FREE=[20,21,22,23,24,25,26,27,28,29,30,31,14,15,3,9,85,86,87,88,89,90,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119];
+const ccOf=t=>CC.map[t],tagOf=n=>Object.keys(CC.map).find(t=>CC.map[t]===n);
+const ccVal=(p,v)=>p.s?Math.round(v*127/Math.max(1,p.s-1)):Math.round(v*127);
+const ccBack=(p,c)=>p.s?Math.round(c*(p.s-1)/127):c/127;
+function ccSend(t,v){CC.q.set(t,v);if(CC.t)return;CC.t=setTimeout(()=>{CC.t=null;for(const[t,v]of CC.q){try{const m=[0xB0|CC.ch,CC.map[t],ccVal(BY[t],v)];log('→',m);L.out.send(m)}catch(e){}}CC.q.clear()},8)}
+function ccLearn(ch){const c=CC.last;if(!c||Date.now()-c.at>2000||tagOf(c.n))return;
+ const free=ch.filter(p=>!ccOf(p.t)),ex=free.filter(p=>p.s&&S.v[p.t]===ccBack(p,c.v)),
+  hit=ex.length===1?ex:free.filter(p=>!p.s&&Math.abs(S.v[p.t]-ccBack(p,c.v))<=1.5/127);
+ if(hit.length===1){CC.map[hit[0].t]=c.n;saveCC();stat(`Learned: CC ${c.n} controls ${hit[0].n}. Edits to it now go out as CC.`);if(tab==='Protocol')render()}}
 const saveLoad=()=>localStorage.setItem('crema.load',JSON.stringify({gap:L.gap,quiet:L.quiet,rIdle:L.rIdle,rHot:L.rHot,follow:L.follow}));
 let S=initSound(),asm=new Asm(),names=[],tab='Panel',logs=[],undo=[],redo=[],onSound=null,onNames=null,onScreen=null;
 const hex=m=>m.slice(0,28).map(x=>x.toString(16).padStart(2,'0')).join(' ')+(m.length>28?` … (${m.length} bytes)`:'');
 function log(d,m){logs.push(d+' '+hex(m));if(logs.length>200)logs.shift();const p=$('log');if(p)p.textContent=logs.join('\n')}
 function stat(t,bad){$('stat').textContent=t;$('stat').className=bad?'bad':''}
 function tx(m){if(!L.out)throw Error('No device is connected');log('→',m);L.out==='sim'?setTimeout(()=>sim.rx(m),1):L.out.send(m)}
-function onMidi(m){m=[...m];if((m[0]&0xF0)===0xB0){L.hot=Date.now();return}if(m[0]!==0xF0||m[1]!==0x3E||m[2]!==0x30)return;log('←',m);const id=m[4];L.dev=m[3];if(id===0x31){onScreen&&onScreen(m);return}
+function onMidi(m){m=[...m];if((m[0]&0xF0)===0xB0){L.hot=Date.now();log('←',m);CC.last={n:m[1],v:m[2],at:Date.now()};if(CC.mapping&&m[1]===CC.mapping.n)mapNext();return}if(m[0]!==0xF0||m[1]!==0x3E||m[2]!==0x30)return;log('←',m);const id=m[4];L.dev=m[3];if(id===0x31){onScreen&&onScreen(m);return}
  if(id===0x0F){if(L.wait&&m[5]===L.ref){const w=L.wait;L.wait=null;w(m[6]<<7|m[7])}else if(onSound){const c=m[6]<<7|m[7];if(c)onSound.fail(c)}return}
  if(id===0x10||id===0x13){const s=asm.feed(m);if(s&&onSound)onSound.ok(s);return}
  if(id===0x41){L.fw=String.fromCharCode(...m.slice(6,18)).split('\0')[0];stat('Connected. Firmware '+L.fw);return}
@@ -119,7 +131,7 @@ async function sendFull(s,slot){L.ref=L.ref%126+1;L.sync=false;for(const p of pa
 /* Sends only changed values by continuing the packet count of the last dump. Packet 1 would reset the sound first. */
 async function sendDelta(tags){const n=L.seq+1;const c=await xfer(frame([127,0x10,L.ref,n,n,...pBytes(S,tags)]));if(c)L.sync=false;else L.seq=n;return c}
 let pumping=false;
-async function pump(){if(pumping)return;pumping=true;let fails=0;
+async function pump(){if(pumping||CC.mapping)return;pumping=true;let fails=0;
  while((L.dirty.size||L.full)&&L.out&&$('live').checked){let tags=[],full=false;
   /* values are taken inside the lock, so a read-back can never overwrite an edit that is still waiting */
   const c=await lock(()=>{tags=[...L.dirty].slice(0,90);full=L.full||!(L.fast&&L.sync&&L.seq<126);if(full){L.dirty.clear();L.full=false;return sendFull(S)}tags.forEach(t=>L.dirty.delete(t));return sendDelta(tags)});
@@ -134,9 +146,18 @@ function adopt(s){if(L.full)return;const ed=document.activeElement===$('name');
  if(!ed&&(s.name!==S.name||s.cat!==S.cat)){S=s;undo=[];redo=[];L.dirty.clear();L.hot=Date.now();stat(`The Crema switched to ${s.name}.`);if(tab!=='Librarian')render();else{$('name').value=S.name;$('cat').value=S.cat;hist()}return}
  const ch=P.filter(p=>s.v[p.t]!==S.v[p.t]&&!L.dirty.has(p.t));if(!ch.length)return;L.hot=Date.now();redo.length=0;
  for(const{t}of ch){const u=undo[undo.length-1],v=s.v[t],now=Date.now();if(u&&u.t===t&&now-u.at<900){u.b=v;u.at=now}else undo.push({t,a:S.v[t],b:v,at:now});S.v[t]=v}
- const l=ch[0];stat(ch.length===1?`${l.n}: ${fmt(l,S.v[l.t])}`:ch.length+' values changed on the Crema.');hist();
+ ccLearn(ch);const l=ch[0];stat(ch.length===1?`${l.n}: ${fmt(l,S.v[l.t])}`:ch.length+' values changed on the Crema.');hist();
  if(ch.some(p=>STRUCT.includes(p.t))&&!held)render();else ch.forEach(p=>(W[p.t]||[]).forEach(f=>f()));
  ch.forEach(p=>{const e=document.querySelector(`.k[data-id="${p.t}"]`);if(e){e.classList.add('hw');clearTimeout(e._h);e._h=setTimeout(()=>e.classList.remove('hw'),700)}})}
+/* Map mode: no SysEx at all (it closes the Map CC page); the next free CC is sent over and over, so choosing
+   Map CC on the unit maps it at once. Nudging the dial afterwards sends that CC back, which moves on to the next one. */
+function mapStart(){if(!L.out||L.out==='sim')return stat('Connect the Crema first.',1);L.hold=true;CC.mapping={n:0,iv:null,done:[]};mapNext(true)}
+function mapNext(first){const m=CC.mapping;if(!first)m.done.push(m.n);const used=new Set([...Object.values(CC.map),...m.done]);m.n=FREE.find(n=>!used.has(n));
+ clearInterval(m.iv);if(m.n==null){mapStop();return stat('No free CC numbers left.',1)}
+ m.iv=setInterval(()=>{try{L.out.send([0xB0|CC.ch,m.n,64])}catch(e){}},250);
+ stat(`Mapping: turn a dial, then Shift+Settings > Map CC > Select, leave the menu and nudge the dial. Sending CC ${m.n}.`+(m.done.length?` Mapped so far: ${m.done.join(', ')}.`:''));if(tab==='Protocol')render()}
+function mapStop(){const m=CC.mapping;if(!m)return;clearInterval(m.iv);CC.mapping=null;L.hold=false;
+ stat(m.done.length?`Mapped CC ${m.done.join(', ')}. Turn each of those dials once with the editor connected so it learns which parameter each one controls.`:'Mapping stopped.');if(tab==='Protocol')render()}
 async function follow(){for(;;){await sleep(Date.now()-L.hot<2500?L.rHot:L.rIdle);
  if(!L.follow||Date.now()-L.mine<L.quiet)continue;
  if(!L.out||L.hold||!$('live').checked||document.hidden||L.busy||L.full||L.dirty.size)continue;
@@ -154,7 +175,7 @@ const BIP=new Set(['wam3','fam3','fme4','rvco']);
 const fmt=(p,v)=>p.f?FM[p.f](v):p.e?p.e[v]??'?':p.s?''+v:BIP.has(p.t)?(v>.5?'+':'')+(2*v-1).toFixed(2):v.toFixed(2);
 function setV(t,v,o={}){const p=BY[t];v=Math.max(0,Math.min(p.s?p.s-1:1,p.s?Math.round(v):Math.fround(v)));const old=S.v[t];if(old===v)return;
  const u=undo[undo.length-1];if(!o.hist){if(u&&u.t===t&&Date.now()-u.at<700){u.b=v;u.at=Date.now()}else undo.push({t,a:old,b:v,at:Date.now()});redo.length=0;if(undo.length>500)undo.shift()}
- S.v[t]=v;(W[t]||[]).forEach(f=>f());hist();if($('live').checked&&L.out){L.dirty.add(t);L.mine=Date.now();pump()}else L.off=true;if(STRUCT.includes(t)){if(held){later=true;return}const f=document.activeElement?.dataset?.id;render();f&&document.querySelector(`[data-id="${f}"]`)?.focus()}}
+ S.v[t]=v;(W[t]||[]).forEach(f=>f());hist();if($('live').checked&&L.out){L.mine=Date.now();if(ccOf(t)!=null&&L.out!=='sim'&&!CC.mapping)ccSend(t,v);else{L.dirty.add(t);pump()}}else L.off=true;if(STRUCT.includes(t)){if(held){later=true;return}const f=document.activeElement?.dataset?.id;render();f&&document.querySelector(`[data-id="${f}"]`)?.focus()}}
 function hist(){$('undo').disabled=!undo.length;$('redo').disabled=!redo.length}
 function step(a,b,k){const u=a.pop();if(!u)return;b.push(u);u.at=0;setV(u.t,u[k],{hist:1});hist()}
 /* ---------- widgets ---------- */
@@ -227,7 +248,10 @@ Sequencer:['--sq',()=>[sec('Mode','asmd',['txas','Texture'],['lnas','Lines'],'tb
  ...(S.v.asmd===2?[seqSec()]:[sec('Arpeggiator','aral','aroc',['rhpt','Rhythm pattern'],['arre','Reset after'])]),sec('Chords','chmd','chty',['chsc','Scale chord'],'scty')]],
 Librarian:['',libPage],
 Settings:['',setPage],
-Protocol:['--ac',()=>[el('section',{},el('h2',{},'Live editing'),el('p',{class:'note'},'Fast mode sends only the values you change. Turn it off if live edits do not reach the sound; every change then sends the whole sound.'),el('label',{class:'c'},(()=>{const c=el('input',{type:'checkbox',id:'fast',onchange:()=>{L.fast=c.checked;L.sync=false}});c.checked=L.fast;return c})(),'Fast mode')),
+Protocol:['--ac',()=>[el('section',{},el('h2',{},'CC mapping'),el('p',{class:'note'},'Edits to parameters mapped to a CC on the Crema go out as CC, which the Crema handles like a turned dial, without the dropouts SysEx causes. CC has 128 steps. Map dials on the unit with Shift+Settings > Map CC; Start mapping sends the CC numbers for you. Map with the sequencer stopped: each new mapping sets its parameter to the middle.'),
+  el('div',{class:'row'},CC.mapping?el('button',{onclick:mapStop},'Stop mapping (sending CC '+CC.mapping.n+')'):el('button',{onclick:mapStart},'Start mapping'),
+   el('label',{class:'f'},'CC channel',(()=>{const i=el('input',{type:'number',min:1,max:16,value:CC.ch+1,onchange:()=>{CC.ch=Math.max(0,Math.min(15,(+i.value||1)-1));saveCC()}});return i})())),
+  Object.keys(CC.map).length?el('ul',{},...Object.entries(CC.map).sort((a,b)=>a[1]-b[1]).map(([t,n])=>el('li',{},`CC ${n}: ${BY[t]?.n||t} `,el('button',{onclick:()=>{delete CC.map[t];saveCC();render()}},'Forget')))):el('p',{class:'note'},'No mapped parameters learned yet. Turn a mapped dial on the Crema while connected.')),el('section',{},el('h2',{},'Live editing'),el('p',{class:'note'},'Fast mode sends only the values you change. Turn it off if live edits do not reach the sound; every change then sends the whole sound.'),el('label',{class:'c'},(()=>{const c=el('input',{type:'checkbox',id:'fast',onchange:()=>{L.fast=c.checked;L.sync=false}});c.checked=L.fast;return c})(),'Fast mode')),
  el('section',{},el('h2',{},'Load on the Crema'),el('p',{class:'note'},'Each edit makes the Crema reload every parameter, and each read makes it send the whole sound. If notes drop or click while you edit, raise these numbers, or stop following the Crema.'),
   el('label',{class:'c'},(()=>{const c=el('input',{type:'checkbox',id:'follow',onchange:()=>{L.follow=c.checked;saveLoad()}});c.checked=L.follow;return c})(),'Follow knob moves on the Crema'),
   ...[['gap','Pause between edits sent (ms)',20,1000],['quiet','No reading for this long after an edit here (ms)',0,5000],['rHot','Read every (ms) after a knob move on the Crema',50,2000],['rIdle','Read every (ms) when idle',200,10000]].map(([k,t,a,b])=>el('label',{class:'f'},t,(()=>{const i=el('input',{type:'number',id:'ld-'+k,min:a,max:b,step:10,value:L[k],onchange:()=>{L[k]=Math.max(a,Math.min(b,+i.value||L[k]));i.value=L[k];saveLoad()}});return i})()))),el('section',{},el('h2',{},'MIDI messages'),el('pre',{id:'log'},logs.join('\n')||'Nothing sent or received yet.'))]]};
