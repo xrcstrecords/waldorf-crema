@@ -32,6 +32,7 @@ A complete web parameter editor for Peter's Waldorf Crema: live two-way editing,
 - Never store (`13`) or delete (`14`) presets without Peter's yes for that slot.
 
 ## Next steps
+0. On the unit: FX 1 = Delay, Sync on (`dlsy`), ratios via the editor Effects page; confirm it follows the sequencer tempo.
 1. Peter tries map mode on a continuous dial (Variation or Filter), then drags it in the editor while the sequencer plays. Verify continuous scaling (assumed cc/127) and bipolar parameters (Pan, Pitch) over CC.
 2. Peter runs map mode through PLAN. Check that Effect Control/Amount really map to `fxdc`/`fxda`, and how Ensemble Type and the Lines Variation mode select are stored.
 3. Find out why the Crema dropped off USB once (watch for it; it happened right after CC tests mixed with SysEx reads).
@@ -55,6 +56,14 @@ A complete web parameter editor for Peter's Waldorf Crema: live two-way editing,
 - `test/test_editor.py`: "Live off isolates both sides" and "Live on sends offline edits" fail now and then (simulator timing, seen before today's changes too).
 - Prior art: winihh/protein-editor, pzuzarte/protein-grid (Protein) map CCs the same manual way; nobody avoids it.
 - Edit `re/editor.tpl.html`, then `python3 re/build.py`; never edit `crema-editor.html` by hand.
+
+## Firmware decompile (2026-12-29)
+- Pipeline: `python3 re/unuf2.py CREMA.UF2 payload.bin`, `python3 re/esp2elf.py payload.bin re/work/crema.elf ~/.espressif/tools/esp-rom-elfs/*/esp32s3_rev0_rom.elf`, then Ghidra 12.2 headless (`brew install ghidra`, JAVA_HOME = brew openjdk) with `-preScript SeedEntry.java -postScript DecompileAll.java re/work/ALL.c`. Takes about 1 minute; 5,436 functions, none failed.
+- Stock Ghidra lacks the LX7 SALT/SALTU instructions: `re/ghidra-salt.sinc` is appended to `Ghidra/Processors/Xtensa/data/languages/xtensaInstructions.sinc` and the spec is rebuilt with `support/sleigh xtensa_le.slaspec`. A brew upgrade undoes this.
+- `re/work/` holds everything derived from Waldorf's code (ELF, ALL.c, dis.txt, Ghidra project). It is git-ignored; never publish it.
+- Hints: BaneCow/BANE-Firmware `Notes.md` and `Functions_Map.csv` decompile the Protein firmware, same "Chutney" codebase. Copies in the scratchpad only.
+- Delay process is `FUN_42010b68`. Sync is implemented: delay samples = ratio[RatioL/R] x beat length (double at transport +0x18), ratio table at 0x3c070cb8 (0.125 ... 2.0, 1/4 = 1.0). Free time = 1 + x^2 x 79,998 samples. Both paths clamp at 79,998 samples, so long ratios at slow tempos clip.
+- BANE found a tempo-synced tremolo path in the Protein that nothing turns on; not checked in the Crema yet.
 
 ## Protocol
 

@@ -1,0 +1,8 @@
+
+# SALT / SALTU - Set AR if Less Than (ESP32-S3 LX7, RRR op1=2). Missing from stock Ghidra 12.2.
+:salt ar, as, at is op2 = 0b0111 & op1 = 0b0010 & ar & as & at & op0 = 0 {
+	ar = zext(as s< at);
+}
+:saltu ar, as, at is op2 = 0b0110 & op1 = 0b0010 & ar & as & at & op0 = 0 {
+	ar = zext(as < at);
+}
