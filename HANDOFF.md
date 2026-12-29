@@ -2,7 +2,7 @@
 
 **Goal:** a complete web-based parameter editor for Peter's Waldorf Crema. The editor is built and passes tests against a simulator. **It has never been connected to a real Crema.** Your job is to verify it on hardware and fix what differs.
 
-**Status:** active. Editor built, never tested on hardware. Next: hardware verification (Start here).
+**Status:** active. Hardware tests run on 2026-12-29: the protocol works on firmware 1.00. Checks that need ears and hands are still open (see Hardware results).
 **Updated by:** XMBP14 on 2026-12-29
 
 ## Where things live
@@ -11,6 +11,23 @@
 - Hosted editor: https://xrcstrecords.github.io/waldorf-crema/ (HTTPS, so Web MIDI works). `.github/workflows/pages.yml` deploys only `crema-editor.html` on each push to main that changes it.
 - Gitea mirror (private): http://fidogreen.tail9f4b1.ts.net:9997/aleks/waldorf-crema. Remote `gitea`; also listed in `~/.claude/kit/bin/mirror-sync.sh`, so pushes to GitHub reach Gitea.
 - Local only, git-ignored: `CREMA.UF2` (the only copy of the firmware, never commit), `Chutney.app`, `_old/` (the earlier editor build and zip).
+
+## Hardware results (2026-12-29, firmware 1.00)
+
+The unit reports firmware **1.00**; the protocol was read from 0.9 and still matches.
+
+- `probe.py`: 353 parameters, 139 presets, no unknown tags.
+- `probe.py --backup`: 139 sounds, all checksums good. Copies in `~/Documents/CremaBackups/`. Requesting presets with `12` does not change the edit buffer.
+- `probe.py --edit`: full dump OK, readback identical, one-parameter delta (seq 5) OK in 47 ms, restore OK.
+- `test/test_hardware.py` (new; Playwright drives installed Chrome over Web MIDI on localhost, edit buffer only, restores the sound): all pass.
+  - The first edit after loading is a full dump (4 packets, ~350 ms), as designed; after that each edit is one delta packet (~58 ms).
+  - 120 rapid edits arrive as 49 delta packets with no resync. Full-dump mode (Fast off) also works.
+  - A quiet read (`11`) takes 50 to 70 ms.
+  - The preset names from `21` match the backup's names and categories for all 139 slots.
+- **Fixed: display mirror.** The `31` buffer is column-major: 8 bytes per column, column x at bytes x*8 to x*8+7, least significant bit at the top. The old SSD1306 page layout was wrong. `draw()` and the simulator now use the real layout.
+- `test/test_editor.py` (simulator): "Live on sends offline edits" fails now and then, also on the previous build. It is a timing flake in the test, not a hardware issue.
+
+Still open, needs a person at the unit: question 1 (does the sound audibly change), 2 (panel moves reaching the editor), 3 (clicks or dropped notes), 6 (value formats), 7 (Rest and Tie).
 
 ## Start here
 
