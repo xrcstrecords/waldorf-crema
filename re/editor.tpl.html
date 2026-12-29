@@ -225,6 +225,12 @@ const FXP={1:'chdw chdp chsp chfe chce chsd chsh chst chhi chlo',2:'fldw fldp fl
 /* ---------- pages ---------- */
 let envSel='Amp',varSel='det2';
 const FXK={1:['chsp','chfe','chdw','chdp'],2:['flsp','flfe','fldw','fldp'],3:['phsp','phfe','phdw','phdp'],4:['trsp','trsh','trdw','trsm'],5:['dram','drty','drdw','drga'],8:['dlfb','dldl','dldw','dlhi']};
+/* Hidden: stored in every sound and editable over SysEx, but no dial or menu on the unit reaches them.
+   Effects: everything outside the four panel controls per type; Compressor and EQ have none. */
+const FX2K=['rvdw','rvti','rvco','rvmd'],HID=new Set(Object.entries(FXP).flatMap(([k,v])=>v.split(' ').filter(t=>!(FXK[k]||(k==='9'?FX2K:[])).includes(t))));
+const HIDT={fxt1:[6,7,9],fxt2:[0,1,2,3,4,5,6,7,8]};
+function mark(r){r.querySelectorAll('[title]').forEach(e=>{const m=/\((\w{4})\)$/.exec(e.title),l=e.querySelector('.l');if(m&&HID.has(m[1])&&l&&!l.textContent.endsWith('*')){l.textContent+='*';e.title+=' - not on the unit'}});
+ r.querySelectorAll('select[data-id]').forEach(e=>(HIDT[e.dataset.id]||[]).forEach(v=>{const o=e.querySelector(`option[value="${v}"]`);if(o&&!o.textContent.endsWith('*'))o.textContent+='*'}))}
 /* Laid out like the front panel. Each Shift function is its own small knob next to the knob it shares on the unit. */
 function panelPage(){const e=S.v.txvr<1?0:S.v.txvr<18?1:2,F=el('div',{class:'face'});
  const put=(n,x,y,w)=>{n.style.left=x+'px';n.style.top=y+'px';if(w)n.style.width=w+'px';F.append(n);return n};
@@ -264,8 +270,9 @@ Texture:['--tx',()=>{const k=S.v.txvr,o=[sec('Sound source','txvr',['txpn','Pan'
  o.push(sec('Keyboard and controllers',['txlo','Lowest note'],['txhi','Highest note'],'txtr','txpb','txmw','txsu','txat'));return o}],
 Lines:['--ln',()=>[cols(sec('Oscillators','lav2',['ton2','Shape'],'wav2','det2','pwm2','oct2'),sec('Envelope','att2','dec2','env2','vls2'),sec('Modulation','trm2','vib2'),sec('Voice',['vmd2','Voice mode'],'gld2','gsp2','bdr2')),sec('Output',['lnpn','Pan'],['lnsd','Send to']),sec('Keyboard and controllers',['lnlo','Lowest note'],['lnhi','Highest note'],'lntr','lnpb','lnmw','lnsu','lnat')]],
 Effects:['--fx',()=>{const a=S.v.fxt1,b=S.v.fxt2,n=BY.fxt1.e;return[sec('Routing','fxrt',['txsd','Texture to'],['lnsd','Lines to'],'pvol'),
- sec('FX 1',pick('fxt1','Type',[0,1,2,3,4,5,8]),...(FXP[a]||'').split(' ').filter(Boolean)),
- sec('FX 2: '+n[b],...(FXP[b]||'').split(' ').filter(Boolean)),...(b===9?[sec('Shimmer','rvsh','rvsp','rvs2','rvsm','shps')]:[])]}],
+ el('p',{class:'note'},'* Not on the unit: no dial or menu on the Crema reaches it, but it is stored in the sound and works over SysEx. FX types marked * cannot be picked on the unit; untested on hardware.'),
+ sec('FX 1',pick('fxt1','Type'),...(FXP[a]||'').split(' ').filter(Boolean)),
+ sec('FX 2',pick('fxt2','Type'),...(FXP[b]||'').split(' ').filter(Boolean)),...(b===9?[sec('Shimmer','rvsh','rvsp','rvs2','rvsm','shps')]:[])]}],
 Sequencer:['--sq',()=>[sec('Mode','asmd',['txas','Texture'],['lnas','Lines'],'tbpm','rhsl','rhrg','rhsw'),
  ...(S.v.asmd===2?[seqSec()]:[sec('Arpeggiator','aral','aroc',['rhpt','Rhythm pattern'],['arre','Reset after'])]),sec('Chords','chmd','chty',['chsc','Scale chord'],'scty')]],
 Librarian:['',libPage],
@@ -379,7 +386,7 @@ function setPage(){const c=el('canvas',{id:'scr',width:128,height:64,role:'img',
  return[cols(el('section',{},el('h2',{},'Crema display'),el('p',{class:'note'},'Press Settings on the Crema and follow along here.'),c,inf,el('label',{class:'c'},(()=>{const i=el('input',{type:'checkbox',onchange:()=>{altScr=i.checked;draw()}});i.checked=altScr;return i})(),'Picture looks scrambled')),
   el('section',{},el('h2',{},'Why these are read-only'),el('p',{class:'note'},'Firmware 0.9 only lets the Crema\'s own Settings menu change system settings. No MIDI or SysEx message reaches them, so set them on the unit.'),el('p',{class:'note'},'Note ranges, transpose, pitch bend, mod wheel and aftertouch belong to each sound. Edit those on the Texture and Lines pages.'))),
  el('section',{},el('h2',{},'System settings'),el('table',{},el('tr',{},...['Setting','On the Crema','Values','Default'].map(x=>el('th',{},x))),...SETS.map(r=>el('tr',{},...r.map(x=>el('td',{},x))))))]}
-function render(){W={};onScreen=null;$('main').replaceChildren(...TABS[tab][1]());$('nav').querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.textContent===tab));$('name').value=S.name;$('cat').value=S.cat;buttons()}
+function render(){W={};onScreen=null;$('main').replaceChildren(...TABS[tab][1]());mark($('main'));$('nav').querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.textContent===tab));$('name').value=S.name;$('cat').value=S.cat;buttons()}
 function buttons(){$('get').disabled=$('send').disabled=!L.out;hist()}
 function load(s,msg,push){S=s;undo=[];redo=[];L.dirty.clear();L.full=false;L.off=false;stat(msg);render();if(push)push_()}
 function push_(){if(L.out&&$('live').checked){L.full=true;pump()}else L.off=true}

@@ -65,6 +65,8 @@ A complete web parameter editor for Peter's Waldorf Crema: live two-way editing,
 - Hints: BaneCow/BANE-Firmware `Notes.md` and `Functions_Map.csv` decompile the Protein firmware, same "Chutney" codebase. Copies in the scratchpad only.
 - Delay process is `FUN_42010b68`. Sync is implemented: delay samples = ratio[RatioL/R] x beat length (double at transport +0x18), ratio table at 0x3c070cb8 (0.125 ... 2.0, 1/4 = 1.0). Free time = 1 + x^2 x 79,998 samples. Both paths clamp at 79,998 samples, so long ratios at slow tempos clip.
 - 57 sound parameters are not in the manual (delay sync and ratios, compressor, EQ, chorus and phaser stages, reverb pre-delay and mod rate, FX routing, and others); all reach the unit over SysEx. FX slots accept the full type list (Compressor, EQ) though the unit offers fewer; untested on hardware. Lines has no filter parameter at all.
+- Editor marks hidden parameters with `*` (set `HID` in the template: FX parameters outside the four panel controls per type, all of Compressor and EQ) and hidden FX types in both type lists. FX 2 type is now selectable.
+- SysEx from the unit is replies only: MidiSysexController sends names, sound dump, response, screen and firmware version, nothing on a parameter change. Panel moves reach the editor only through polling or mapped CCs.
 - Custom firmware candidates (owner asked; none started, flashing needs Peter's yes): tremolo tempo sync, longer delay limit, exposing hidden FX types in the menus.
 - BANE found a tempo-synced tremolo path in the Protein that nothing turns on; not checked in the Crema yet.
 
