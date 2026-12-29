@@ -1,0 +1,3033 @@
+[
+{
+"t": "fxt1",
+"n": "FX1Type",
+"l": "Type",
+"d": 1.0,
+"s": 10,
+"e": [
+"Bypass",
+"Chorus",
+"Flanger",
+"Phaser",
+"Tremolo",
+"Drive",
+"Compr",
+"EQ",
+"Delay",
+"Reverb"
+]
+},
+{
+"t": "fxt2",
+"n": "FX2Type",
+"l": "Type",
+"d": 9.0,
+"s": 10,
+"e": [
+"Bypass",
+"Chorus",
+"Flanger",
+"Phaser",
+"Tremolo",
+"Drive",
+"Compr",
+"EQ",
+"Delay",
+"Reverb"
+]
+},
+{
+"t": "bydm",
+"n": "BypassDummy",
+"l": "-",
+"d": 0.0
+},
+{
+"t": "txvr",
+"n": "TextureType",
+"l": "Type",
+"d": 1.0,
+"s": 24,
+"e": [
+"Streichfett",
+"Poly Saw",
+"Poly Square",
+"Org 1",
+"Org 2",
+"Org 3",
+"Resonant",
+"Mallet",
+"Bellish",
+"Add Harm",
+"Clipper",
+"Robotic",
+"ResoHrms",
+"FmntVocl",
+"SawSync2",
+"SinSync1",
+"Distord",
+"Vibes",
+"FM Bell",
+"FM E-Piano",
+"FM Brass",
+"FM Bass",
+"FM Wood",
+"FM Organ"
+]
+},
+{
+"t": "chdw",
+"n": "ChorusDryWet",
+"l": "Dry/Wet",
+"d": 0.75
+},
+{
+"t": "chdp",
+"n": "ChorusDepth",
+"l": "Depth",
+"d": 0.4
+},
+{
+"t": "chsp",
+"n": "ChorusSpeed",
+"l": "Speed",
+"d": 0.2
+},
+{
+"t": "chfe",
+"n": "ChorusFeedback",
+"l": "Feedback",
+"d": 0.5
+},
+{
+"t": "chce",
+"n": "ChorusCenter",
+"l": "Center",
+"d": 0.06
+},
+{
+"t": "chsd",
+"n": "ChorusSpread",
+"l": "Spread",
+"d": 0.75
+},
+{
+"t": "chsh",
+"n": "ChorusShape",
+"l": "Shape",
+"d": 1.0,
+"s": 2,
+"e": [
+"Triangle",
+"Sine"
+]
+},
+{
+"t": "chst",
+"n": "ChorusStages",
+"l": "Stages",
+"d": 1.0,
+"s": 4,
+"e": [
+"2",
+"4",
+"6",
+"8"
+]
+},
+{
+"t": "chhi",
+"n": "ChorusHighCut",
+"l": "High-Cut",
+"d": 0.0
+},
+{
+"t": "chlo",
+"n": "ChorusLowCut",
+"l": "Low-Cut",
+"d": 0.0
+},
+{
+"t": "fldw",
+"n": "FlangerDryWet",
+"l": "Dry/Wet",
+"d": 0.5
+},
+{
+"t": "fldp",
+"n": "FlangerDepth",
+"l": "Depth",
+"d": 0.65
+},
+{
+"t": "flsp",
+"n": "FlangerSpeed",
+"l": "Speed",
+"d": 0.3
+},
+{
+"t": "flfe",
+"n": "FlangerFeedback",
+"l": "Feedback",
+"d": 0.6
+},
+{
+"t": "flce",
+"n": "FlangerCenter",
+"l": "Center",
+"d": 0.1
+},
+{
+"t": "flpd",
+"n": "FlangerPhaseDiff",
+"l": "PhaseDiff",
+"d": 0.5
+},
+{
+"t": "flsh",
+"n": "FlangerShape",
+"l": "Shape",
+"d": 0.0,
+"s": 2,
+"e": [
+"Triangle",
+"Sine"
+]
+},
+{
+"t": "phdw",
+"n": "PhaserDryWet",
+"l": "Dry/Wet",
+"d": 0.5
+},
+{
+"t": "phdp",
+"n": "PhaserDepth",
+"l": "Depth",
+"d": 0.3
+},
+{
+"t": "phsp",
+"n": "PhaserSpeed",
+"l": "Speed",
+"d": 0.5
+},
+{
+"t": "phfe",
+"n": "PhaserFeedback",
+"l": "Feedback",
+"d": 0.6
+},
+{
+"t": "phce",
+"n": "PhaserCenter",
+"l": "Center",
+"d": 0.5
+},
+{
+"t": "phsd",
+"n": "PhaserSpread",
+"l": "Spread",
+"d": 0.7
+},
+{
+"t": "phpd",
+"n": "PhaserPhaseDiff",
+"l": "Phase Diff",
+"d": 0.5
+},
+{
+"t": "phsh",
+"n": "PhaserShape",
+"l": "Shape",
+"d": 0.0,
+"s": 2,
+"e": [
+"Triangle",
+"Sine"
+]
+},
+{
+"t": "phst",
+"n": "PhaserStages",
+"l": "Stages",
+"d": 2.0,
+"s": 5,
+"e": [
+"2",
+"4",
+"8",
+"12",
+"16"
+]
+},
+{
+"t": "phmo",
+"n": "PhaserModel",
+"l": "Model",
+"d": 0.0,
+"s": 2,
+"e": [
+"Nave",
+"PPG"
+]
+},
+{
+"t": "trdw",
+"n": "TremoloDepth",
+"l": "Depth",
+"d": 0.75
+},
+{
+"t": "trsp",
+"n": "TremoloSpeed",
+"l": "Speed",
+"d": 0.4
+},
+{
+"t": "trpd",
+"n": "TremoloPhaseDiff",
+"l": "PhaseDiff",
+"d": 0.5
+},
+{
+"t": "trsh",
+"n": "TremoloShape",
+"l": "Shape",
+"d": 0.0,
+"s": 5,
+"e": [
+"Sine",
+"Triangle",
+"Square",
+"Saw Up",
+"Saw Dn"
+]
+},
+{
+"t": "trsm",
+"n": "TremoloSmooth",
+"l": "Smooth",
+"d": 0.75
+},
+{
+"t": "drdw",
+"n": "DriveDryWet",
+"l": "Dry/Wet",
+"d": 0.35
+},
+{
+"t": "dram",
+"n": "DriveAmount",
+"l": "Amount",
+"d": 0.7
+},
+{
+"t": "drga",
+"n": "DriveGain",
+"l": "Gain",
+"d": 0.35,
+"f": "db20"
+},
+{
+"t": "drty",
+"n": "DriveType",
+"l": "Type",
+"d": 0.0,
+"s": 5,
+"e": [
+"PNP",
+"Tube",
+"PickUp",
+"Diode",
+"Crunch"
+]
+},
+{
+"t": "cpra",
+"n": "CompressorRatio",
+"l": "Ratio",
+"d": 0.2
+},
+{
+"t": "cpth",
+"n": "CompressorThreshold",
+"l": "Thresh",
+"d": 0.5,
+"f": "thr"
+},
+{
+"t": "cpig",
+"n": "CompressorInGain",
+"l": "InGain",
+"d": 0.5,
+"f": "db30"
+},
+{
+"t": "cpog",
+"n": "CompressorOutGain",
+"l": "OutGain",
+"d": 0.5,
+"f": "db30"
+},
+{
+"t": "cpag",
+"n": "CompressorAutoGain",
+"l": "AutoGain",
+"d": 1.0,
+"s": 2,
+"e": [
+"Off",
+"On"
+]
+},
+{
+"t": "cpat",
+"n": "CompressorAttack",
+"l": "Attack",
+"d": 0.0
+},
+{
+"t": "cprl",
+"n": "CompressorRelease",
+"l": "Release",
+"d": 0.2
+},
+{
+"t": "cpla",
+"n": "CompressorLookAhead",
+"l": "LookAhd",
+"d": 0.5
+},
+{
+"t": "eqdw",
+"n": "EqDryWet",
+"l": "Dry/Wet",
+"d": 1.0
+},
+{
+"t": "eqga",
+"n": "EqGain",
+"l": "Gain",
+"d": 0.5
+},
+{
+"t": "eqlf",
+"n": "EqLowFreq",
+"l": "LowFreq",
+"d": 0.1
+},
+{
+"t": "eqlg",
+"n": "EqLowGain",
+"l": "LowGain",
+"d": 0.5
+},
+{
+"t": "eqmf",
+"n": "EqMidFreq",
+"l": "MidFreq",
+"d": 0.3
+},
+{
+"t": "eqmg",
+"n": "EqMidGain",
+"l": "MidGain",
+"d": 0.5
+},
+{
+"t": "eqmq",
+"n": "EqMidQ",
+"l": "MidQ",
+"d": 0.7
+},
+{
+"t": "eqnf",
+"n": "EqMid2Freq",
+"l": "Mid2Freq",
+"d": 0.6
+},
+{
+"t": "eqng",
+"n": "EqMid2Gain",
+"l": "Mid2Gain",
+"d": 0.5
+},
+{
+"t": "eqnq",
+"n": "EqMid2Q",
+"l": "Mid2Q",
+"d": 0.7
+},
+{
+"t": "eqhf",
+"n": "EqHighFreq",
+"l": "HighFreq",
+"d": 0.9
+},
+{
+"t": "eqhg",
+"n": "EqHighGain",
+"l": "HighGain",
+"d": 0.5
+},
+{
+"t": "dldw",
+"n": "DelayDryWet",
+"l": "Dry/Wet",
+"d": 0.5
+},
+{
+"t": "dldl",
+"n": "DelayLeft",
+"l": "Left",
+"d": 0.3,
+"f": "dly"
+},
+{
+"t": "dldr",
+"n": "DelayRight",
+"l": "Right",
+"d": 0.35,
+"f": "dly"
+},
+{
+"t": "dllk",
+"n": "DelayLink",
+"l": "Link",
+"d": 1.0,
+"s": 2,
+"e": [
+"Off",
+"On"
+]
+},
+{
+"t": "dlsy",
+"n": "DelaySynced",
+"l": "Sync",
+"d": 0.0,
+"s": 2,
+"e": [
+"Off",
+"On"
+]
+},
+{
+"t": "dlrl",
+"n": "DelaySyncRatioL",
+"l": "RatioL",
+"d": 6.0,
+"s": 16,
+"e": [
+"1/32",
+"1/16 tri",
+"1/32 dot",
+"1/16",
+"1/8 tri",
+"1/16 dot",
+"1/8",
+"1/4 tri",
+"1/8 dot",
+"1/4",
+"1/4+1/16",
+"1/2 tri",
+"1/4 dot",
+"1/4+1/4 tri",
+"1/4 dbldot",
+"1/2"
+]
+},
+{
+"t": "dlrr",
+"n": "DelaySyncRatioR",
+"l": "RatioR",
+"d": 6.0,
+"s": 16,
+"e": [
+"1/32",
+"1/16 tri",
+"1/32 dot",
+"1/16",
+"1/8 tri",
+"1/16 dot",
+"1/8",
+"1/4 tri",
+"1/8 dot",
+"1/4",
+"1/4+1/16",
+"1/2 tri",
+"1/4 dot",
+"1/4+1/4 tri",
+"1/4 dbldot",
+"1/2"
+]
+},
+{
+"t": "dlfb",
+"n": "DelayFeedback",
+"l": "Feedback",
+"d": 0.75
+},
+{
+"t": "dlhi",
+"n": "DelayHighCut",
+"l": "High-Cut",
+"d": 0.0
+},
+{
+"t": "dllo",
+"n": "DelayLowCut",
+"l": "Low-Cut",
+"d": 0.0
+},
+{
+"t": "rvdw",
+"n": "ReverbDryWet",
+"l": "Amount",
+"d": 0.25
+},
+{
+"t": "rvti",
+"n": "ReverbTime",
+"l": "Decay",
+"d": 0.75
+},
+{
+"t": "rvco",
+"n": "ReverbColor",
+"l": "Color",
+"d": 0.5
+},
+{
+"t": "rvmd",
+"n": "ReverbModDepth",
+"l": "Mod Depth",
+"d": 0.2
+},
+{
+"t": "rvmr",
+"n": "ReverbModRate",
+"l": "Mod Rate",
+"d": 0.5
+},
+{
+"t": "rvpd",
+"n": "ReverbPreDelay",
+"l": "Pre-Delay",
+"d": 0.15
+},
+{
+"t": "rvsh",
+"n": "ReverbShimmer",
+"l": "Amount",
+"d": 0.5
+},
+{
+"t": "rvsp",
+"n": "ReverbShimmerPitch",
+"l": "Pitch",
+"d": 1.0,
+"f": "shim"
+},
+{
+"t": "rvs2",
+"n": "ReverbShimmerPitch2",
+"l": "Pitch2",
+"d": 0.79167,
+"f": "shim"
+},
+{
+"t": "rvsm",
+"n": "ReverbShimmerMode",
+"l": "Mode",
+"d": 0.0,
+"s": 3,
+"e": [
+"Single",
+"Mirror",
+"Double"
+]
+},
+{
+"t": "fxda",
+"n": "FXAmount",
+"l": "Amount",
+"d": 0.0
+},
+{
+"t": "fxdc",
+"n": "FXControl",
+"l": "Control",
+"d": 0.0
+},
+{
+"t": "flav",
+"n": "Flavour",
+"l": "Flavour",
+"d": 0.0
+},
+{
+"t": "asmd",
+"n": "ArpSeqMode",
+"l": "Mode",
+"d": 0.0,
+"s": 3,
+"e": [
+"Off",
+"Arp",
+"Seq"
+]
+},
+{
+"t": "aral",
+"n": "ArpAlgo",
+"l": "Algo",
+"d": 0.0,
+"s": 7,
+"e": [
+"Up",
+"Down",
+"Up-Down",
+"Up | Down",
+"Down-Up",
+"Down | Up",
+"Random"
+]
+},
+{
+"t": "aroc",
+"n": "ArpOctaves",
+"l": "Octaves",
+"d": 2.0,
+"s": 4,
+"f": "oct"
+},
+{
+"t": "arre",
+"n": "ArpReset",
+"l": "Reset",
+"d": 0.0,
+"s": 16,
+"e": [
+"Off",
+"2",
+"3",
+"4",
+"5",
+"6",
+"7",
+"8",
+"9",
+"10",
+"11",
+"12",
+"13",
+"14",
+"15",
+"16"
+]
+},
+{
+"t": "rhpt",
+"n": "RhythmPattern",
+"l": "Pattern",
+"d": 0.0,
+"s": 16,
+"f": "plus1"
+},
+{
+"t": "tbpm",
+"n": "BPM",
+"l": "Tempo",
+"d": 0.26316,
+"f": "bpm"
+},
+{
+"t": "rhrg",
+"n": "RhythmRelGate",
+"l": "Gate",
+"d": 0.8
+},
+{
+"t": "rhsl",
+"n": "RhythmStepLen",
+"l": "Step",
+"d": 10.0,
+"s": 17,
+"e": [
+"1/1",
+"1/2d",
+"1/2",
+"1/4d",
+"1/4",
+"1/8d",
+"1/4t",
+"1/8",
+"1/16d",
+"1/8t",
+"1/16",
+"1/32d",
+"1/16t",
+"1/32",
+"1/64d",
+"1/32t",
+"1/64"
+]
+},
+{
+"t": "rhsw",
+"n": "RhythmSwing",
+"l": "Swing",
+"d": 0.5
+},
+{
+"t": "sqln",
+"n": "SeqLen",
+"l": "Length",
+"d": 15.0,
+"s": 32,
+"f": "plus1"
+},
+{
+"t": "sqdi",
+"n": "SeqDir",
+"l": "Direction",
+"d": 0.0,
+"s": 5,
+"e": [
+"-->",
+"<--",
+"--><--",
+"-->|<--",
+"-->|"
+]
+},
+{
+"t": "sqre",
+"n": "SeqReset",
+"l": "Reset",
+"d": 0.0,
+"s": 3,
+"e": [
+"Start",
+"None",
+"Random"
+]
+},
+{
+"t": "sqsc",
+"n": "SeqScale",
+"l": "Scale",
+"d": 0.0,
+"s": 24,
+"e": [
+"Chromatic",
+"Whole Tone",
+"Diminished",
+"Maj Penta",
+"Min Penta",
+"Major",
+"Minor",
+"Dorian",
+"Phrygian",
+"Lydian",
+"Mixolydian",
+"Locrian",
+"Melo Min Asc",
+"Harmonic Min",
+"Lydian Aug",
+"Lydian Dom",
+"Mixolyd 6b",
+"Half-Dim",
+"Altered",
+"Blues Minor",
+"Blues Major",
+"Octatonic",
+"Min 3 + Min 2",
+"4th + Min 2"
+]
+},
+{
+"t": "sqrt",
+"n": "SeqRoot",
+"l": "Root",
+"d": 0.0,
+"s": 13,
+"e": [
+"-",
+"C",
+"C#",
+"D",
+"Eb",
+"E",
+"F",
+"F#",
+"G",
+"Ab",
+"A",
+"Bb",
+"B"
+]
+},
+{
+"t": "Sp00",
+"n": "SeqStep1Pitch",
+"l": "Pitch",
+"d": 48.0,
+"s": 97,
+"f": "semi48"
+},
+{
+"t": "Sv00",
+"n": "SeqStep1Velo",
+"l": "Velo",
+"d": 0.8
+},
+{
+"t": "Sa00",
+"n": "SeqStep1Param1",
+"l": "Param 1",
+"d": 0.0
+},
+{
+"t": "Sb00",
+"n": "SeqStep1Param2",
+"l": "Param 2",
+"d": 0.0
+},
+{
+"t": "Sp01",
+"n": "SeqStep2Pitch",
+"l": "Pitch",
+"d": 48.0,
+"s": 97,
+"f": "semi48"
+},
+{
+"t": "Sv01",
+"n": "SeqStep2Velo",
+"l": "Velo",
+"d": 0.8
+},
+{
+"t": "Sa01",
+"n": "SeqStep2Param1",
+"l": "Param 1",
+"d": 0.0
+},
+{
+"t": "Sb01",
+"n": "SeqStep2Param2",
+"l": "Param 2",
+"d": 0.0
+},
+{
+"t": "Sp02",
+"n": "SeqStep3Pitch",
+"l": "Pitch",
+"d": 48.0,
+"s": 97,
+"f": "semi48"
+},
+{
+"t": "Sv02",
+"n": "SeqStep3Velo",
+"l": "Velo",
+"d": 0.8
+},
+{
+"t": "Sa02",
+"n": "SeqStep3Param1",
+"l": "Param 1",
+"d": 0.0
+},
+{
+"t": "Sb02",
+"n": "SeqStep3Param2",
+"l": "Param 2",
+"d": 0.0
+},
+{
+"t": "Sp03",
+"n": "SeqStep4Pitch",
+"l": "Pitch",
+"d": 48.0,
+"s": 97,
+"f": "semi48"
+},
+{
+"t": "Sv03",
+"n": "SeqStep4Velo",
+"l": "Velo",
+"d": 0.8
+},
+{
+"t": "Sa03",
+"n": "SeqStep4Param1",
+"l": "Param 1",
+"d": 0.0
+},
+{
+"t": "Sb03",
+"n": "SeqStep4Param2",
+"l": "Param 2",
+"d": 0.0
+},
+{
+"t": "Sp04",
+"n": "SeqStep5Pitch",
+"l": "Pitch",
+"d": 48.0,
+"s": 97,
+"f": "semi48"
+},
+{
+"t": "Sv04",
+"n": "SeqStep5Velo",
+"l": "Velo",
+"d": 0.8
+},
+{
+"t": "Sa04",
+"n": "SeqStep5Param1",
+"l": "Param 1",
+"d": 0.0
+},
+{
+"t": "Sb04",
+"n": "SeqStep5Param2",
+"l": "Param 2",
+"d": 0.0
+},
+{
+"t": "Sp05",
+"n": "SeqStep6Pitch",
+"l": "Pitch",
+"d": 48.0,
+"s": 97,
+"f": "semi48"
+},
+{
+"t": "Sv05",
+"n": "SeqStep6Velo",
+"l": "Velo",
+"d": 0.8
+},
+{
+"t": "Sa05",
+"n": "SeqStep6Param1",
+"l": "Param 1",
+"d": 0.0
+},
+{
+"t": "Sb05",
+"n": "SeqStep6Param2",
+"l": "Param 2",
+"d": 0.0
+},
+{
+"t": "Sp06",
+"n": "SeqStep7Pitch",
+"l": "Pitch",
+"d": 48.0,
+"s": 97,
+"f": "semi48"
+},
+{
+"t": "Sv06",
+"n": "SeqStep7Velo",
+"l": "Velo",
+"d": 0.8
+},
+{
+"t": "Sa06",
+"n": "SeqStep7Param1",
+"l": "Param 1",
+"d": 0.0
+},
+{
+"t": "Sb06",
+"n": "SeqStep7Param2",
+"l": "Param 2",
+"d": 0.0
+},
+{
+"t": "Sp07",
+"n": "SeqStep8Pitch",
+"l": "Pitch",
+"d": 48.0,
+"s": 97,
+"f": "semi48"
+},
+{
+"t": "Sv07",
+"n": "SeqStep8Velo",
+"l": "Velo",
+"d": 0.8
+},
+{
+"t": "Sa07",
+"n": "SeqStep8Param1",
+"l": "Param 1",
+"d": 0.0
+},
+{
+"t": "Sb07",
+"n": "SeqStep8Param2",
+"l": "Param 2",
+"d": 0.0
+},
+{
+"t": "Sp08",
+"n": "SeqStep9Pitch",
+"l": "Pitch",
+"d": 48.0,
+"s": 97,
+"f": "semi48"
+},
+{
+"t": "Sv08",
+"n": "SeqStep9Velo",
+"l": "Velo",
+"d": 0.8
+},
+{
+"t": "Sa08",
+"n": "SeqStep9Param1",
+"l": "Param 1",
+"d": 0.0
+},
+{
+"t": "Sb08",
+"n": "SeqStep9Param2",
+"l": "Param 2",
+"d": 0.0
+},
+{
+"t": "Sp09",
+"n": "SeqStep10Pitch",
+"l": "Pitch",
+"d": 48.0,
+"s": 97,
+"f": "semi48"
+},
+{
+"t": "Sv09",
+"n": "SeqStep10Velo",
+"l": "Velo",
+"d": 0.8
+},
+{
+"t": "Sa09",
+"n": "SeqStep10Param1",
+"l": "Param 1",
+"d": 0.0
+},
+{
+"t": "Sb09",
+"n": "SeqStep10Param2",
+"l": "Param 2",
+"d": 0.0
+},
+{
+"t": "Sp10",
+"n": "SeqStep11Pitch",
+"l": "Pitch",
+"d": 48.0,
+"s": 97,
+"f": "semi48"
+},
+{
+"t": "Sv10",
+"n": "SeqStep11Velo",
+"l": "Velo",
+"d": 0.8
+},
+{
+"t": "Sa10",
+"n": "SeqStep11Param1",
+"l": "Param 1",
+"d": 0.0
+},
+{
+"t": "Sb10",
+"n": "SeqStep11Param2",
+"l": "Param 2",
+"d": 0.0
+},
+{
+"t": "Sp11",
+"n": "SeqStep12Pitch",
+"l": "Pitch",
+"d": 48.0,
+"s": 97,
+"f": "semi48"
+},
+{
+"t": "Sv11",
+"n": "SeqStep12Velo",
+"l": "Velo",
+"d": 0.8
+},
+{
+"t": "Sa11",
+"n": "SeqStep12Param1",
+"l": "Param 1",
+"d": 0.0
+},
+{
+"t": "Sb11",
+"n": "SeqStep12Param2",
+"l": "Param 2",
+"d": 0.0
+},
+{
+"t": "Sp12",
+"n": "SeqStep13Pitch",
+"l": "Pitch",
+"d": 48.0,
+"s": 97,
+"f": "semi48"
+},
+{
+"t": "Sv12",
+"n": "SeqStep13Velo",
+"l": "Velo",
+"d": 0.8
+},
+{
+"t": "Sa12",
+"n": "SeqStep13Param1",
+"l": "Param 1",
+"d": 0.0
+},
+{
+"t": "Sb12",
+"n": "SeqStep13Param2",
+"l": "Param 2",
+"d": 0.0
+},
+{
+"t": "Sp13",
+"n": "SeqStep14Pitch",
+"l": "Pitch",
+"d": 48.0,
+"s": 97,
+"f": "semi48"
+},
+{
+"t": "Sv13",
+"n": "SeqStep14Velo",
+"l": "Velo",
+"d": 0.8
+},
+{
+"t": "Sa13",
+"n": "SeqStep14Param1",
+"l": "Param 1",
+"d": 0.0
+},
+{
+"t": "Sb13",
+"n": "SeqStep14Param2",
+"l": "Param 2",
+"d": 0.0
+},
+{
+"t": "Sp14",
+"n": "SeqStep15Pitch",
+"l": "Pitch",
+"d": 48.0,
+"s": 97,
+"f": "semi48"
+},
+{
+"t": "Sv14",
+"n": "SeqStep15Velo",
+"l": "Velo",
+"d": 0.8
+},
+{
+"t": "Sa14",
+"n": "SeqStep15Param1",
+"l": "Param 1",
+"d": 0.0
+},
+{
+"t": "Sb14",
+"n": "SeqStep15Param2",
+"l": "Param 2",
+"d": 0.0
+},
+{
+"t": "Sp15",
+"n": "SeqStep16Pitch",
+"l": "Pitch",
+"d": 48.0,
+"s": 97,
+"f": "semi48"
+},
+{
+"t": "Sv15",
+"n": "SeqStep16Velo",
+"l": "Velo",
+"d": 0.8
+},
+{
+"t": "Sa15",
+"n": "SeqStep16Param1",
+"l": "Param 1",
+"d": 0.0
+},
+{
+"t": "Sb15",
+"n": "SeqStep16Param2",
+"l": "Param 2",
+"d": 0.0
+},
+{
+"t": "Sp16",
+"n": "SeqStep17Pitch",
+"l": "Pitch",
+"d": 48.0,
+"s": 97,
+"f": "semi48"
+},
+{
+"t": "Sv16",
+"n": "SeqStep17Velo",
+"l": "Velo",
+"d": 0.8
+},
+{
+"t": "Sa16",
+"n": "SeqStep17Param1",
+"l": "Param 1",
+"d": 0.0
+},
+{
+"t": "Sb16",
+"n": "SeqStep17Param2",
+"l": "Param 2",
+"d": 0.0
+},
+{
+"t": "Sp17",
+"n": "SeqStep18Pitch",
+"l": "Pitch",
+"d": 48.0,
+"s": 97,
+"f": "semi48"
+},
+{
+"t": "Sv17",
+"n": "SeqStep18Velo",
+"l": "Velo",
+"d": 0.8
+},
+{
+"t": "Sa17",
+"n": "SeqStep18Param1",
+"l": "Param 1",
+"d": 0.0
+},
+{
+"t": "Sb17",
+"n": "SeqStep18Param2",
+"l": "Param 2",
+"d": 0.0
+},
+{
+"t": "Sp18",
+"n": "SeqStep19Pitch",
+"l": "Pitch",
+"d": 48.0,
+"s": 97,
+"f": "semi48"
+},
+{
+"t": "Sv18",
+"n": "SeqStep19Velo",
+"l": "Velo",
+"d": 0.8
+},
+{
+"t": "Sa18",
+"n": "SeqStep19Param1",
+"l": "Param 1",
+"d": 0.0
+},
+{
+"t": "Sb18",
+"n": "SeqStep19Param2",
+"l": "Param 2",
+"d": 0.0
+},
+{
+"t": "Sp19",
+"n": "SeqStep20Pitch",
+"l": "Pitch",
+"d": 48.0,
+"s": 97,
+"f": "semi48"
+},
+{
+"t": "Sv19",
+"n": "SeqStep20Velo",
+"l": "Velo",
+"d": 0.8
+},
+{
+"t": "Sa19",
+"n": "SeqStep20Param1",
+"l": "Param 1",
+"d": 0.0
+},
+{
+"t": "Sb19",
+"n": "SeqStep20Param2",
+"l": "Param 2",
+"d": 0.0
+},
+{
+"t": "Sp20",
+"n": "SeqStep21Pitch",
+"l": "Pitch",
+"d": 48.0,
+"s": 97,
+"f": "semi48"
+},
+{
+"t": "Sv20",
+"n": "SeqStep21Velo",
+"l": "Velo",
+"d": 0.8
+},
+{
+"t": "Sa20",
+"n": "SeqStep21Param1",
+"l": "Param 1",
+"d": 0.0
+},
+{
+"t": "Sb20",
+"n": "SeqStep21Param2",
+"l": "Param 2",
+"d": 0.0
+},
+{
+"t": "Sp21",
+"n": "SeqStep22Pitch",
+"l": "Pitch",
+"d": 48.0,
+"s": 97,
+"f": "semi48"
+},
+{
+"t": "Sv21",
+"n": "SeqStep22Velo",
+"l": "Velo",
+"d": 0.8
+},
+{
+"t": "Sa21",
+"n": "SeqStep22Param1",
+"l": "Param 1",
+"d": 0.0
+},
+{
+"t": "Sb21",
+"n": "SeqStep22Param2",
+"l": "Param 2",
+"d": 0.0
+},
+{
+"t": "Sp22",
+"n": "SeqStep23Pitch",
+"l": "Pitch",
+"d": 48.0,
+"s": 97,
+"f": "semi48"
+},
+{
+"t": "Sv22",
+"n": "SeqStep23Velo",
+"l": "Velo",
+"d": 0.8
+},
+{
+"t": "Sa22",
+"n": "SeqStep23Param1",
+"l": "Param 1",
+"d": 0.0
+},
+{
+"t": "Sb22",
+"n": "SeqStep23Param2",
+"l": "Param 2",
+"d": 0.0
+},
+{
+"t": "Sp23",
+"n": "SeqStep24Pitch",
+"l": "Pitch",
+"d": 48.0,
+"s": 97,
+"f": "semi48"
+},
+{
+"t": "Sv23",
+"n": "SeqStep24Velo",
+"l": "Velo",
+"d": 0.8
+},
+{
+"t": "Sa23",
+"n": "SeqStep24Param1",
+"l": "Param 1",
+"d": 0.0
+},
+{
+"t": "Sb23",
+"n": "SeqStep24Param2",
+"l": "Param 2",
+"d": 0.0
+},
+{
+"t": "Sp24",
+"n": "SeqStep25Pitch",
+"l": "Pitch",
+"d": 48.0,
+"s": 97,
+"f": "semi48"
+},
+{
+"t": "Sv24",
+"n": "SeqStep25Velo",
+"l": "Velo",
+"d": 0.8
+},
+{
+"t": "Sa24",
+"n": "SeqStep25Param1",
+"l": "Param 1",
+"d": 0.0
+},
+{
+"t": "Sb24",
+"n": "SeqStep25Param2",
+"l": "Param 2",
+"d": 0.0
+},
+{
+"t": "Sp25",
+"n": "SeqStep26Pitch",
+"l": "Pitch",
+"d": 48.0,
+"s": 97,
+"f": "semi48"
+},
+{
+"t": "Sv25",
+"n": "SeqStep26Velo",
+"l": "Velo",
+"d": 0.8
+},
+{
+"t": "Sa25",
+"n": "SeqStep26Param1",
+"l": "Param 1",
+"d": 0.0
+},
+{
+"t": "Sb25",
+"n": "SeqStep26Param2",
+"l": "Param 2",
+"d": 0.0
+},
+{
+"t": "Sp26",
+"n": "SeqStep27Pitch",
+"l": "Pitch",
+"d": 48.0,
+"s": 97,
+"f": "semi48"
+},
+{
+"t": "Sv26",
+"n": "SeqStep27Velo",
+"l": "Velo",
+"d": 0.8
+},
+{
+"t": "Sa26",
+"n": "SeqStep27Param1",
+"l": "Param 1",
+"d": 0.0
+},
+{
+"t": "Sb26",
+"n": "SeqStep27Param2",
+"l": "Param 2",
+"d": 0.0
+},
+{
+"t": "Sp27",
+"n": "SeqStep28Pitch",
+"l": "Pitch",
+"d": 48.0,
+"s": 97,
+"f": "semi48"
+},
+{
+"t": "Sv27",
+"n": "SeqStep28Velo",
+"l": "Velo",
+"d": 0.8
+},
+{
+"t": "Sa27",
+"n": "SeqStep28Param1",
+"l": "Param 1",
+"d": 0.0
+},
+{
+"t": "Sb27",
+"n": "SeqStep28Param2",
+"l": "Param 2",
+"d": 0.0
+},
+{
+"t": "Sp28",
+"n": "SeqStep29Pitch",
+"l": "Pitch",
+"d": 48.0,
+"s": 97,
+"f": "semi48"
+},
+{
+"t": "Sv28",
+"n": "SeqStep29Velo",
+"l": "Velo",
+"d": 0.8
+},
+{
+"t": "Sa28",
+"n": "SeqStep29Param1",
+"l": "Param 1",
+"d": 0.0
+},
+{
+"t": "Sb28",
+"n": "SeqStep29Param2",
+"l": "Param 2",
+"d": 0.0
+},
+{
+"t": "Sp29",
+"n": "SeqStep30Pitch",
+"l": "Pitch",
+"d": 48.0,
+"s": 97,
+"f": "semi48"
+},
+{
+"t": "Sv29",
+"n": "SeqStep30Velo",
+"l": "Velo",
+"d": 0.8
+},
+{
+"t": "Sa29",
+"n": "SeqStep30Param1",
+"l": "Param 1",
+"d": 0.0
+},
+{
+"t": "Sb29",
+"n": "SeqStep30Param2",
+"l": "Param 2",
+"d": 0.0
+},
+{
+"t": "Sp30",
+"n": "SeqStep31Pitch",
+"l": "Pitch",
+"d": 48.0,
+"s": 97,
+"f": "semi48"
+},
+{
+"t": "Sv30",
+"n": "SeqStep31Velo",
+"l": "Velo",
+"d": 0.8
+},
+{
+"t": "Sa30",
+"n": "SeqStep31Param1",
+"l": "Param 1",
+"d": 0.0
+},
+{
+"t": "Sb30",
+"n": "SeqStep31Param2",
+"l": "Param 2",
+"d": 0.0
+},
+{
+"t": "Sp31",
+"n": "SeqStep32Pitch",
+"l": "Pitch",
+"d": 48.0,
+"s": 97,
+"f": "semi48"
+},
+{
+"t": "Sv31",
+"n": "SeqStep32Velo",
+"l": "Velo",
+"d": 0.8
+},
+{
+"t": "Sa31",
+"n": "SeqStep32Param1",
+"l": "Param 1",
+"d": 0.0
+},
+{
+"t": "Sb31",
+"n": "SeqStep32Param2",
+"l": "Param 2",
+"d": 0.0
+},
+{
+"t": "chmd",
+"n": "ChordMode",
+"l": "Mode",
+"d": 0.0,
+"s": 14,
+"e": [
+"Off",
+"Free",
+"C-Scale",
+"C#-Scale",
+"D-Scale",
+"Eb-Scale",
+"E-Scale",
+"F-Scale",
+"F#-Scale",
+"G-Scale",
+"Ab-Scale",
+"A-Scale",
+"Bb-Scale",
+"B-Scale"
+]
+},
+{
+"t": "chty",
+"n": "ChordType",
+"l": "Chord",
+"d": 0.0,
+"s": 17,
+"e": [
+"Major",
+"Minor",
+"Sus 4",
+"Dimin",
+"Aug",
+"Fourth",
+"Maj 7",
+"Min 7",
+"Dom 7",
+"Sus 4/7",
+"Maj 6",
+"Half-Dim",
+"Dim 7",
+"Aug b7",
+"Aug maj7",
+"Dom b5/7",
+"Min +7"
+]
+},
+{
+"t": "chsc",
+"n": "ChordScaledType",
+"l": "Chord",
+"d": 0.0,
+"s": 6,
+"e": [
+"1-3-5",
+"1-3-5-7",
+"1-4-5",
+"1-4-5-7",
+"1-5-9",
+"1-3-5-7-9"
+]
+},
+{
+"t": "scty",
+"n": "ScaleType",
+"l": "Scale",
+"d": 7.0,
+"s": 24,
+"e": [
+"Chromatic",
+"Whole Tone",
+"Diminished",
+"Maj Penta",
+"Min Penta",
+"Major",
+"Minor",
+"Dorian",
+"Phrygian",
+"Lydian",
+"Mixolydian",
+"Locrian",
+"Melo Min Asc",
+"Harmonic Min",
+"Lydian Aug",
+"Lydian Dom",
+"Mixolyd 6b",
+"Half-Dim",
+"Altered",
+"Blues Minor",
+"Blues Major",
+"Octatonic",
+"Min 3 + Min 2",
+"4th + Min 2"
+]
+},
+{
+"t": "mdwl",
+"n": "ModWheel",
+"l": "Mod Wheel",
+"d": 0.0
+},
+{
+"t": "txsd",
+"n": "TextureFXDest",
+"l": "Texture To",
+"d": 0.0,
+"s": 3,
+"e": [
+"FX 1",
+"FX 2",
+"Direct"
+]
+},
+{
+"t": "lnsd",
+"n": "LinesFXDest",
+"l": "Lines To",
+"d": 0.0,
+"s": 3,
+"e": [
+"FX 1",
+"FX 2",
+"Direct"
+]
+},
+{
+"t": "fxrt",
+"n": "FXRouting",
+"l": "FX Routing",
+"d": 0.0,
+"s": 2,
+"e": [
+"Serial",
+"Parallel"
+]
+},
+{
+"t": "txpn",
+"n": "TexturePan",
+"l": "Pan",
+"d": 0.5,
+"f": "pan"
+},
+{
+"t": "lnpn",
+"n": "LinesPan",
+"l": "Pan",
+"d": 0.5,
+"f": "pan"
+},
+{
+"t": "txas",
+"n": "TextureArpSeq",
+"l": "Texture",
+"d": 1.0,
+"s": 2,
+"e": [
+"Disabled",
+"Enabled"
+]
+},
+{
+"t": "lnas",
+"n": "LinesArpSeq",
+"l": "Lines",
+"d": 1.0,
+"s": 2,
+"e": [
+"Disabled",
+"Enabled"
+]
+},
+{
+"t": "txpb",
+"n": "TexturePitchBend",
+"l": "Pitch Bend",
+"d": 0.0,
+"s": 2,
+"e": [
+"Off",
+"On"
+]
+},
+{
+"t": "txmw",
+"n": "TextureModWheel",
+"l": "Mod Wheel",
+"d": 1.0,
+"s": 2,
+"e": [
+"Off",
+"On"
+]
+},
+{
+"t": "txsu",
+"n": "TextureSustain",
+"l": "Sustain",
+"d": 1.0,
+"s": 2,
+"e": [
+"Off",
+"On"
+]
+},
+{
+"t": "txat",
+"n": "TextureAfterTouch",
+"l": "Aftertouch",
+"d": 1.0,
+"s": 2,
+"e": [
+"Off",
+"On"
+]
+},
+{
+"t": "lnpb",
+"n": "LinesPitchBend",
+"l": "Pitch Bend",
+"d": 1.0,
+"s": 2,
+"e": [
+"Off",
+"On"
+]
+},
+{
+"t": "lnmw",
+"n": "LinesModWheel",
+"l": "Mod Wheel",
+"d": 2.0,
+"s": 3,
+"e": [
+"Off",
+"Tremolo",
+"Vibrato"
+]
+},
+{
+"t": "lnsu",
+"n": "LinesSustain",
+"l": "Sustain",
+"d": 1.0,
+"s": 2,
+"e": [
+"Off",
+"On"
+]
+},
+{
+"t": "lnat",
+"n": "LinesAfterTouch",
+"l": "Aftertouch",
+"d": 0.0,
+"s": 3,
+"e": [
+"Off",
+"Tremolo",
+"Vibrato"
+]
+},
+{
+"t": "txlo",
+"n": "TextureMinNote",
+"l": "Min Note",
+"d": 0.0,
+"s": 128,
+"f": "note"
+},
+{
+"t": "txhi",
+"n": "TextureMaxNote",
+"l": "Max Note",
+"d": 127.0,
+"s": 128,
+"f": "note"
+},
+{
+"t": "txtr",
+"n": "TextureTranspose",
+"l": "Transpose",
+"d": 12.0,
+"s": 25,
+"e": [
+"-12",
+"-11",
+"-10",
+"-9",
+"-8",
+"-7",
+"-6",
+"-5",
+"-4",
+"-3",
+"-2",
+"-1",
+"Off",
+"+1",
+"+2",
+"+3",
+"+4",
+"+5",
+"+6",
+"+7",
+"+8",
+"+9",
+"+10",
+"+11",
+"+12"
+]
+},
+{
+"t": "lnlo",
+"n": "LinesMinNote",
+"l": "Min Note",
+"d": 0.0,
+"s": 128,
+"f": "note"
+},
+{
+"t": "lnhi",
+"n": "LinesMaxNote",
+"l": "Max Note",
+"d": 127.0,
+"s": 128,
+"f": "note"
+},
+{
+"t": "lntr",
+"n": "LinesTranspose",
+"l": "Transpose",
+"d": 12.0,
+"s": 25,
+"e": [
+"-12",
+"-11",
+"-10",
+"-9",
+"-8",
+"-7",
+"-6",
+"-5",
+"-4",
+"-3",
+"-2",
+"-1",
+"Off",
+"+1",
+"+2",
+"+3",
+"+4",
+"+5",
+"+6",
+"+7",
+"+8",
+"+9",
+"+10",
+"+11",
+"+12"
+]
+},
+{
+"t": "shps",
+"n": "ShimmerPitchStep",
+"l": "Pitch Step",
+"d": 0.0,
+"s": 2,
+"e": [
+"Free",
+"Steps"
+]
+},
+{
+"t": "pvol",
+"n": "PresetVolume",
+"l": "Volume",
+"d": 0.75,
+"f": "vol"
+},
+{
+"t": "lav1",
+"n": "StringsVolume",
+"l": "Volume",
+"d": 1.0
+},
+{
+"t": "plm1",
+"n": "StringsPolyMode",
+"l": "Mode",
+"d": 0.0,
+"s": 3,
+"e": [
+"Poly",
+"Mono",
+"Legato"
+]
+},
+{
+"t": "mnp1",
+"n": "StringsVoices",
+"l": "Voices",
+"d": 0.0,
+"s": 4,
+"e": [
+"Poly",
+"Quad",
+"Dual",
+"Mono"
+]
+},
+{
+"t": "act1",
+"n": "StringsActiveInMulti",
+"l": "Active",
+"d": 0.0,
+"s": 2,
+"e": [
+"Off",
+"Active"
+]
+},
+{
+"t": "ton1",
+"n": "StringsRegistration",
+"l": "Registration",
+"d": 0.5
+},
+{
+"t": "oct1",
+"n": "StringsOctaves",
+"l": "Octaves",
+"d": 1.0,
+"s": 3,
+"e": [
+"Base",
+"Both",
+"8va"
+]
+},
+{
+"t": "bdr1",
+"n": "StringsBendRange",
+"l": "BendRange",
+"d": 2.0,
+"s": 13,
+"e": [
+"0",
+"1",
+"2",
+"3",
+"4",
+"5",
+"6",
+"7",
+"8",
+"9",
+"10",
+"11",
+"12"
+]
+},
+{
+"t": "att1",
+"n": "StringsAttack",
+"l": "Attack",
+"d": 0.25
+},
+{
+"t": "dec1",
+"n": "StringsDecay",
+"l": "Decay",
+"d": 0.0
+},
+{
+"t": "sus1",
+"n": "StringsSustain",
+"l": "Sustain",
+"d": 0.0
+},
+{
+"t": "rel1",
+"n": "StringsRelease",
+"l": "Release",
+"d": 0.25
+},
+{
+"t": "vls1",
+"n": "StringsVeloSens",
+"l": "VeloSens",
+"d": 0.0
+},
+{
+"t": "emo1",
+"n": "StringsEnsembleMode",
+"l": "Mode",
+"d": 1.0,
+"s": 3,
+"e": [
+"Strings",
+"Str+Ch",
+"Chorus"
+]
+},
+{
+"t": "eam1",
+"n": "StringsEnsembleAmount",
+"l": "Amount",
+"d": 0.33
+},
+{
+"t": "ade1",
+"n": "StringsAnimateDepth",
+"l": "Animate",
+"d": 0.0
+},
+{
+"t": "pde1",
+"n": "StringsPhaserDepth",
+"l": "Phaser",
+"d": 0.0
+},
+{
+"t": "asp1",
+"n": "StringsAnimateSpeed",
+"l": "AniSpeed",
+"d": 0.0918
+},
+{
+"t": "vib1",
+"n": "StringsVibrato",
+"l": "Vibrato",
+"d": 1.0
+},
+{
+"t": "vbs1",
+"n": "StringsVibratoSpeed",
+"l": "VibSpeed",
+"d": 0.5255,
+"f": "vib"
+},
+{
+"t": "vbb1",
+"n": "StringsVibratoBy",
+"l": "VibBy",
+"d": 1.0,
+"s": 3,
+"e": [
+"Fixed",
+"MW",
+"AT"
+]
+},
+{
+"t": "lav2",
+"n": "LinesVolume",
+"l": "Volume",
+"d": 0.75
+},
+{
+"t": "plm2",
+"n": "LinesPolyMode",
+"l": "Mode",
+"d": 0.0,
+"s": 3,
+"e": [
+"Poly",
+"Mono",
+"Legato"
+]
+},
+{
+"t": "mnp2",
+"n": "LinesVoices",
+"l": "Voices",
+"d": 0.0,
+"s": 4,
+"e": [
+"Poly",
+"Quad",
+"Dual",
+"Mono"
+]
+},
+{
+"t": "act2",
+"n": "LinesActiveInMulti",
+"l": "Active",
+"d": 0.0,
+"s": 2,
+"e": [
+"Off",
+"Active"
+]
+},
+{
+"t": "ton2",
+"n": "SoloTone",
+"l": "Shape",
+"d": 0.75
+},
+{
+"t": "trm2",
+"n": "SoloTremolo",
+"l": "Tremolo",
+"d": 0.0
+},
+{
+"t": "vib2",
+"n": "SoloVibrato",
+"l": "Vibrato",
+"d": 0.75
+},
+{
+"t": "det2",
+"n": "SoloDetune",
+"l": "Detune",
+"d": 0.0
+},
+{
+"t": "pwm2",
+"n": "SoloPwm",
+"l": "PWM",
+"d": 0.0
+},
+{
+"t": "oct2",
+"n": "SoloOctave",
+"l": "Octave",
+"d": 3.0,
+"s": 7,
+"e": [
+"-3",
+"-2",
+"-1",
+"0",
+"+1",
+"+2",
+"+3"
+]
+},
+{
+"t": "bdr2",
+"n": "SoloBendRange",
+"l": "Bend Range",
+"d": 2.0,
+"s": 13,
+"e": [
+"0",
+"1",
+"2",
+"3",
+"4",
+"5",
+"6",
+"7",
+"8",
+"9",
+"10",
+"11",
+"12"
+]
+},
+{
+"t": "att2",
+"n": "SoloAttack",
+"l": "Attack",
+"d": 0.84
+},
+{
+"t": "dec2",
+"n": "SoloDecay",
+"l": "Decay",
+"d": 0.5
+},
+{
+"t": "env2",
+"n": "SoloEnvMode",
+"l": "Envelope",
+"d": 1.0,
+"s": 2,
+"e": [
+"Trigger",
+"Sustain"
+]
+},
+{
+"t": "vls2",
+"n": "SoloVelSense",
+"l": "Vel Sense",
+"d": 0.0
+},
+{
+"t": "wav2",
+"n": "SoloWave",
+"l": "Wave",
+"d": 0.0,
+"s": 2,
+"e": [
+"Pulse",
+"Saw"
+]
+},
+{
+"t": "gld2",
+"n": "SoloGlide",
+"l": "Glide",
+"d": 0.0,
+"s": 3,
+"e": [
+"Off",
+"On",
+"Legato"
+]
+},
+{
+"t": "gsp2",
+"n": "SoloGlideAmount",
+"l": "Glide Amount",
+"d": 0.5
+},
+{
+"t": "vmd2",
+"n": "SoloVoiceMode",
+"l": "Mode",
+"d": 0.0,
+"s": 3,
+"e": [
+"Poly",
+"Mono",
+"Legato"
+]
+},
+{
+"t": "lav3",
+"n": "WavetableVolume",
+"l": "Volume",
+"d": 1.0
+},
+{
+"t": "plm3",
+"n": "WavetablePolyMode",
+"l": "Mode",
+"d": 0.0,
+"s": 3,
+"e": [
+"Poly",
+"Mono",
+"Legato"
+]
+},
+{
+"t": "mnp3",
+"n": "WavetableVoices",
+"l": "Voices",
+"d": 0.0,
+"s": 4,
+"e": [
+"Poly",
+"Quad",
+"Dual",
+"Mono"
+]
+},
+{
+"t": "act3",
+"n": "WavetableActiveInMulti",
+"l": "Active",
+"d": 0.0,
+"s": 2,
+"e": [
+"Off",
+"Active"
+]
+},
+{
+"t": "wtp3",
+"n": "WavetablePos",
+"l": "Position",
+"d": 0.5
+},
+{
+"t": "atk3",
+"n": "PolyAttack",
+"l": "Attack",
+"d": 0.4897,
+"f": "env"
+},
+{
+"t": "dec3",
+"n": "PolyDecay",
+"l": "Decay",
+"d": 0.5452,
+"f": "env"
+},
+{
+"t": "sus3",
+"n": "PolySustain",
+"l": "Sustain",
+"d": 0.9
+},
+{
+"t": "rel3",
+"n": "PolyRelease",
+"l": "Release",
+"d": 0.6137,
+"f": "env"
+},
+{
+"t": "wat3",
+"n": "PolyWaveAttack",
+"l": "W.Attack",
+"d": 0.1589,
+"f": "env"
+},
+{
+"t": "wdc3",
+"n": "PolyWaveDecay",
+"l": "W.Decay",
+"d": 0.7016,
+"f": "env"
+},
+{
+"t": "wsu3",
+"n": "PolyWaveSustain",
+"l": "W.Sustain",
+"d": 0.0
+},
+{
+"t": "wrl3",
+"n": "PolyWaveRelease",
+"l": "W.Release",
+"d": 0.6137,
+"f": "env"
+},
+{
+"t": "wam3",
+"n": "PolyWaveAmount",
+"l": "W.Amount",
+"d": 0.5
+},
+{
+"t": "cut3",
+"n": "PolyCutoff",
+"l": "Cutoff",
+"d": 0.7
+},
+{
+"t": "res3",
+"n": "PolyReso",
+"l": "Resonance",
+"d": 0.0
+},
+{
+"t": "fat3",
+"n": "PolyFilterAttack",
+"l": "F.Attack",
+"d": 0.1589,
+"f": "env"
+},
+{
+"t": "fdc3",
+"n": "PolyFilterDecay",
+"l": "F.Decay",
+"d": 0.7016,
+"f": "env"
+},
+{
+"t": "fsu3",
+"n": "PolyFilterSustain",
+"l": "F.Sustain",
+"d": 0.0
+},
+{
+"t": "frl3",
+"n": "PolyFilterRelease",
+"l": "F.Release",
+"d": 0.6137,
+"f": "env"
+},
+{
+"t": "fam3",
+"n": "PolyFilterAmount",
+"l": "F.Amount",
+"d": 0.5
+},
+{
+"t": "ens3",
+"n": "PolyEnsAmount",
+"l": "Ensemble",
+"d": 0.5
+},
+{
+"t": "enm3",
+"n": "PolyEnsMode",
+"l": "Ens.Mode",
+"d": 0.0,
+"s": 3,
+"e": [
+"Strings",
+"Str+Ch",
+"Chorus"
+]
+},
+{
+"t": "sem3",
+"n": "PolySemitones",
+"l": "Semitones",
+"d": 36.0,
+"s": 49,
+"e": [
+"-24",
+"-23",
+"-22",
+"-21",
+"-20",
+"-19",
+"-18",
+"-17",
+"-16",
+"-15",
+"-14",
+"-13",
+"-12",
+"-11",
+"-10",
+"-9",
+"-8",
+"-7",
+"-6",
+"-5",
+"-4",
+"-3",
+"-2",
+"-1",
+"0",
+"+1",
+"+2",
+"+3",
+"+4",
+"+5",
+"+6",
+"+7",
+"+8",
+"+9",
+"+10",
+"+11",
+"+12",
+"+13",
+"+14",
+"+15",
+"+16",
+"+17",
+"+18",
+"+19",
+"+20",
+"+21",
+"+22",
+"+23",
+"+24"
+]
+},
+{
+"t": "vib3",
+"n": "PolyVibrato",
+"l": "Vibrato",
+"d": 0.0
+},
+{
+"t": "vsp3",
+"n": "PolyVibratoSpeed",
+"l": "VibSpeed",
+"d": 0.5255,
+"f": "vib"
+},
+{
+"t": "vsr3",
+"n": "PolyVibratoSource",
+"l": "VibBy",
+"d": 1.0,
+"s": 3,
+"e": [
+"Fixed",
+"MW",
+"AT"
+]
+},
+{
+"t": "ani3",
+"n": "PolyAnimate",
+"l": "Animate",
+"d": 0.0
+},
+{
+"t": "asp3",
+"n": "PolyAnimateSpeed",
+"l": "AniSpeed",
+"d": 0.3445,
+"f": "lfo"
+},
+{
+"t": "asr3",
+"n": "PolyAnimateSource",
+"l": "AniBy",
+"d": 0.0,
+"s": 3,
+"e": [
+"Fixed",
+"MW",
+"AT"
+]
+},
+{
+"t": "ash3",
+"n": "PolyAnimateShape",
+"l": "AniWave",
+"d": 0.0,
+"s": 5,
+"e": [
+"Sine",
+"Triangle",
+"Square",
+"Saw Up",
+"Saw Dn"
+]
+},
+{
+"t": "cmd3",
+"n": "PolyCutoffMod",
+"l": "CutDepth",
+"d": 0.0
+},
+{
+"t": "csp3",
+"n": "PolyCutoffModSpeed",
+"l": "CutSpeed",
+"d": 0.3445,
+"f": "lfo"
+},
+{
+"t": "csr3",
+"n": "PolyCutoffModSource",
+"l": "CutBy",
+"d": 0.0,
+"s": 3,
+"e": [
+"Fixed",
+"MW",
+"AT"
+]
+},
+{
+"t": "csh3",
+"n": "PolyCutoffModShape",
+"l": "CutWave",
+"d": 0.0,
+"s": 5,
+"e": [
+"Sine",
+"Triangle",
+"Square",
+"Saw Up",
+"Saw Dn"
+]
+},
+{
+"t": "lav4",
+"n": "FmVolume",
+"l": "Volume",
+"d": 1.0
+},
+{
+"t": "plm4",
+"n": "FmPolyMode",
+"l": "Mode",
+"d": 0.0,
+"s": 3,
+"e": [
+"Poly",
+"Mono",
+"Legato"
+]
+},
+{
+"t": "mnp4",
+"n": "FmVoices",
+"l": "Voices",
+"d": 0.0,
+"s": 4,
+"e": [
+"Poly",
+"Quad",
+"Dual",
+"Mono"
+]
+},
+{
+"t": "act4",
+"n": "FmActiveInMulti",
+"l": "Active",
+"d": 0.0,
+"s": 2,
+"e": [
+"Off",
+"Active"
+]
+},
+{
+"t": "dum4",
+"n": "FmDummy",
+"l": "Dummy",
+"d": 0.0
+},
+{
+"t": "fmo4",
+"n": "FmModAmount",
+"l": "Amount",
+"d": 0.12
+},
+{
+"t": "fme4",
+"n": "FmModEnvAmount",
+"l": "M.Amount",
+"d": 0.92
+},
+{
+"t": "ffb4",
+"n": "FmFeedback",
+"l": "Feedback",
+"d": 0.0
+},
+{
+"t": "fma4",
+"n": "FmModAttack",
+"l": "M.Attack",
+"d": 0.0,
+"f": "env"
+},
+{
+"t": "fmd4",
+"n": "FmModDecay",
+"l": "M.Decay",
+"d": 0.72218,
+"f": "env"
+},
+{
+"t": "fms4",
+"n": "FmModSustain",
+"l": "M.Sustain",
+"d": 0.0
+},
+{
+"t": "fmr4",
+"n": "FmModRelease",
+"l": "M.Release",
+"d": 0.70417,
+"f": "env"
+},
+{
+"t": "fat4",
+"n": "FmAttack",
+"l": "Attack",
+"d": 0.0,
+"f": "env"
+},
+{
+"t": "fdc4",
+"n": "FmDecay",
+"l": "Decay",
+"d": 0.90952,
+"f": "env"
+},
+{
+"t": "fsu4",
+"n": "FmSustain",
+"l": "Sustain",
+"d": 0.0
+},
+{
+"t": "frl4",
+"n": "FmRelease",
+"l": "Release",
+"d": 0.81266,
+"f": "env"
+},
+{
+"t": "fan4",
+"n": "FmAnimate",
+"l": "Animate",
+"d": 0.0
+},
+{
+"t": "fas4",
+"n": "FmAnimateSpeed",
+"l": "AniSpeed",
+"d": 0.34446,
+"f": "lfo"
+},
+{
+"t": "fab4",
+"n": "FmAnimateBy",
+"l": "AniBy",
+"d": 0.0,
+"s": 3,
+"e": [
+"Fixed",
+"MW",
+"AT"
+]
+},
+{
+"t": "faw4",
+"n": "FmAnimateWave",
+"l": "AniWave",
+"d": 0.0,
+"s": 5,
+"e": [
+"Sine",
+"Triangle",
+"Square",
+"Saw Up",
+"Saw Dn"
+]
+},
+{
+"t": "fvi4",
+"n": "FmVibrato",
+"l": "Vibrato",
+"d": 0.0
+},
+{
+"t": "fvs4",
+"n": "FmVibratoSpeed",
+"l": "VibSpeed",
+"d": 0.52546,
+"f": "vib"
+},
+{
+"t": "fvb4",
+"n": "FmVibratoBy",
+"l": "VibBy",
+"d": 1.0,
+"s": 3,
+"e": [
+"Fixed",
+"MW",
+"AT"
+]
+},
+{
+"t": "fen4",
+"n": "FmEnsAmount",
+"l": "Ensemble",
+"d": 0.0
+},
+{
+"t": "fem4",
+"n": "FmEnsMode",
+"l": "Ens.Mode",
+"d": 0.0,
+"s": 3,
+"e": [
+"Strings",
+"Str+Ch",
+"Chorus"
+]
+},
+{
+"t": "fsm4",
+"n": "FmSemitones",
+"l": "Semitones",
+"d": 24.0,
+"s": 49,
+"e": [
+"-24",
+"-23",
+"-22",
+"-21",
+"-20",
+"-19",
+"-18",
+"-17",
+"-16",
+"-15",
+"-14",
+"-13",
+"-12",
+"-11",
+"-10",
+"-9",
+"-8",
+"-7",
+"-6",
+"-5",
+"-4",
+"-3",
+"-2",
+"-1",
+"0",
+"+1",
+"+2",
+"+3",
+"+4",
+"+5",
+"+6",
+"+7",
+"+8",
+"+9",
+"+10",
+"+11",
+"+12",
+"+13",
+"+14",
+"+15",
+"+16",
+"+17",
+"+18",
+"+19",
+"+20",
+"+21",
+"+22",
+"+23",
+"+24"
+]
+}
+]

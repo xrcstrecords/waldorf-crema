@@ -1,0 +1,12 @@
+# Firmware image read from the unit: only copy, proprietary. Never commit.
+*.UF2
+*.uf2
+payload.bin
+Chutney.app/
+_old/
+.venv/
+__pycache__/
+# Backups made from the unit
+crema-backup.syx
+crema-before-changes.syx
+.DS_Store
