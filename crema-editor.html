@@ -241,6 +241,25 @@ const FXP={1:'chdw chdp chsp chfe chce chsd chsh chst chhi chlo',2:'fldw fldp fl
 /* ---------- pages ---------- */
 let envSel='Amp',varSel='det2';
 const FXK={1:['chsp','chfe','chdw','chdp'],2:['flsp','flfe','fldw','fldp'],3:['phsp','phfe','phdw','phdp'],4:['trsp','trsh','trdw','trsm'],5:['dram','drty','drdw','drga'],8:['dlfb','dldl','dldw','dlhi']};
+/* The unit's numbered effects (firmware table at 0x3c0a6eb4): each is an FX type plus preset values for its hidden parameters.
+   The sound stores only the type and the values, so the menu shows a variant when the values match it, else "<type> (edited)". */
+const F32=x=>Math.fround(x);
+const FXV=[['Bypass',0],
+ ['Chorus 1',1,{chce:.06,chsd:.75,chsh:1,chst:1,chhi:0,chlo:0}],['Chorus 2',1,{chce:.1,chsd:1,chsh:0,chst:3,chhi:.25,chlo:.1}],['Chorus 3',1,{chce:.025,chsd:.4,chsh:1,chst:0,chhi:0,chlo:.3}],
+ ['Flanger 1',2,{flce:.1,flpd:.5,flsh:0}],['Flanger 2',2,{flce:.25,flpd:1,flsh:1}],['Flanger 3',2,{flce:.02,flpd:0,flsh:0}],
+ ['Phaser 1',3,{phce:.5,phsd:.7,phpd:.5,phsh:0,phst:2,phmo:0}],['Phaser 2',3,{phce:.45,phsd:.5,phpd:.5,phsh:1,phst:1,phmo:1}],['Phaser 3',3,{phce:.6,phsd:1,phpd:1,phsh:0,phst:4,phmo:0}],
+ ['Tremolo',4],['Drive',5],
+ ['Delay 1',8,{dldr:.35,dllk:1,dlsy:0,dlrl:6,dlrr:6,dllo:0}],['Delay 2',8,{dldr:.45,dllk:0,dlsy:0,dlrl:6,dlrr:6,dllo:.1}],['Delay 3',8,{dldr:.35,dllk:0,dlsy:1,dlrl:6,dlrr:8,dllo:.05}],
+ ['Compressor*',6],['EQ*',7],['Reverb*',9]];
+const FXVT=[...new Set(FXV.flatMap(v=>Object.keys(v[2]||{})))];
+function fxNow(t){const ty=S.v[t],c=FXV.filter(v=>v[1]===ty);if(!c.length)return null;
+ const m=c.find(v=>!v[2]||Object.entries(v[2]).every(([k,x])=>Math.abs(S.v[k]-F32(x))<1e-4));return m?m[0]:null}
+/* slot fxt1 or fxt2; onUnit hides the starred types that the unit cannot pick in FX 1 (Panel page). */
+function fxSel(t,label='Type'){const w=el('div',{class:'f',title:`${BY[t].n} (${t}) with the unit's numbered presets`},el('span',{class:'l'},label));
+ const s=el('select',{'aria-label':label,'data-id':'v'+t,onchange:()=>{const v=FXV.find(x=>x[0]===s.value);if(!v)return;Object.entries(v[2]||{}).forEach(([k,x])=>setV(k,F32(x)));setV(t,v[1])}});
+ const fill=()=>{const cur=fxNow(t),ty=S.v[t],nm=BY[t].e[ty];s.replaceChildren(...FXV.map(v=>{const star=t==='fxt2'&&v[1]!==9&&!v[0].endsWith('*');return el('option',{value:v[0]},v[0]+(star?'*':''))}));
+  if(cur==null){const o=el('option',{value:''},nm+' (edited)');const i=FXV.findIndex(v=>v[1]===ty);s.insertBefore(o,s.options[i]||null);s.value=''}else s.value=cur};
+ [t,...FXVT].forEach(k=>watch(k,fill));w.append(s);return w}
 /* Hidden: stored in every sound and editable over SysEx, but no dial or menu on the unit reaches them.
    Effects: everything outside the four panel controls per type; Compressor and EQ have none. */
 const FX2K=['rvdw','rvti','rvco','rvmd'],HID=new Set(Object.entries(FXP).flatMap(([k,v])=>v.split(' ').filter(t=>!(FXK[k]||(k==='9'?FX2K:[])).includes(t))));
@@ -285,7 +304,7 @@ function panelPage(){const e=S.v.txvr<1?0:S.v.txvr<18?1:2,F=el('div',{class:'fac
  pb(795,165,'amber','Shift','');pb(881,165,'','Settings','','Settings');pb(967,165,'red','Edit','Init');pb(1053,165,'','Play','Arp/Seq','Sequencer');pb(1139,165,'','Presets','Save','Librarian');
  put(el('div',{class:'selknob'}),1078,48);put(el('div',{class:'plab'},'Select'),1104,110);
  put(el('div',{class:'brand'},'CREMA',el('small',{},'ENSEMBLE')),1146,52);
- const fx=FXK[S.v.fxt1];ttl('Effect',766,272,'Effects');const ty=pick('fxt1','Type',[0,1,2,3,4,5,8]).querySelector('select');put(ty,826,268,84);
+ const fx=FXK[S.v.fxt1];ttl('Effect',766,272,'Effects');const ty=fxSel('fxt1').querySelector('select');put(ty,826,268,84);
  if(fx){const nm=t=>BY[t].l;K(fx[0],'Control',758,308);k(fx[1],nm(fx[1]),836,324);K(fx[2],'Amount',758,462);k(fx[3],nm(fx[3]),836,478)}
  ttl('Shimmer',918,272,'Effects');K('rvsp','Pitch',904,308);k('rvs2','Pitch 2',980,324);K('rvsh','Amount',904,462);k('rvsm','Mode',980,478);
  ttl('Reverb',1062,272,'Effects');K('rvti','Decay',1046,308);k('rvco','Color',1118,324);K('rvdw','Amount',1046,462);k('rvmd','Mod depth',1118,478);
@@ -303,8 +322,8 @@ Texture:['--tx',()=>{const k=S.v.txvr,o=[sec('Sound source','txvr',['txpn','Pan'
 Lines:['--ln',()=>[cols(sec('Oscillators','lav2',['ton2','Shape'],'wav2','det2','pwm2','oct2'),sec('Envelope','att2','dec2','env2','vls2'),sec('Modulation','trm2','vib2'),sec('Voice',['vmd2','Voice mode'],'gld2','gsp2','bdr2')),sec('Output',['lnpn','Pan'],['lnsd','Send to']),sec('Keyboard and controllers',['lnlo','Lowest note'],['lnhi','Highest note'],'lntr','lnpb','lnmw','lnsu','lnat')]],
 Effects:['--fx',()=>{const a=S.v.fxt1,b=S.v.fxt2,n=BY.fxt1.e;return[sec('Routing','fxrt',['txsd','Texture to'],['lnsd','Lines to'],'pvol'),
  el('p',{class:'note'},'* Not on the unit: no dial or menu on the Crema reaches it, but it is stored in the sound and works over SysEx. FX types marked * cannot be picked on the unit.'),
- sec('FX 1',pick('fxt1','Type'),...(FXP[a]||'').split(' ').filter(Boolean)),
- (a===b&&a?sec('FX 2',pick('fxt2','Type'),el('p',{class:'warn'},'Same type as FX 1. The Crema keeps one set of settings and one effect engine per type, so both slots share the controls above and run through the same engine. Pick a different type for separate settings.')):sec('FX 2',pick('fxt2','Type'),...(FXP[b]||'').split(' ').filter(Boolean))),...(b===9?[sec('Shimmer','rvsh','rvsp','rvs2','rvsm','shps')]:[])]}],
+ sec('FX 1',fxSel('fxt1'),...(FXP[a]||'').split(' ').filter(Boolean)),
+ (a===b&&a?sec('FX 2',fxSel('fxt2'),el('p',{class:'warn'},'Same type as FX 1. The Crema keeps one set of settings and one effect engine per type, so both slots share the controls above and run through the same engine. Pick a different type for separate settings.')):sec('FX 2',fxSel('fxt2'),...(FXP[b]||'').split(' ').filter(Boolean))),...(b===9?[sec('Shimmer','rvsh','rvsp','rvs2','rvsm','shps')]:[])]}],
 Sequencer:['--sq',()=>[sec('Mode','asmd',['txas','Texture'],['lnas','Lines'],'tbpm','rhsl','rhrg','rhsw'),
  ...(S.v.asmd===2?[seqSec()]:[sec('Arpeggiator','aral','aroc',['rhpt','Rhythm pattern'],['arre','Reset after'])]),sec('Chords','chmd','chty',['chsc','Scale chord'],'scty')]],
 Librarian:['',libPage],

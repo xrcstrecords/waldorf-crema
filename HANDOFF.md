@@ -33,7 +33,7 @@ A complete web parameter editor for Peter's Waldorf Crema: live two-way editing,
 - Never store (`13`) or delete (`14`) presets without Peter's yes for that slot.
 
 ## Next steps
-0. Optional: a variant menu (Delay 1/2/3 etc.) that writes the firmware preset values; Peter has not decided. On the unit: FX 1 = Delay, Sync on (`dlsy`), ratios via the editor Effects page; confirm it follows the sequencer tempo.
+0. FX type menus now list the unit's numbered variants (`FXV` in the template; selecting one writes its preset values, the menu shows "<type> (edited)" when values differ). Check on the unit that its display agrees. On the unit: FX 1 = Delay, Sync on (`dlsy`), ratios via the editor Effects page; confirm it follows the sequencer tempo.
 1. Peter tries map mode on a continuous dial (Variation or Filter), then drags it in the editor while the sequencer plays. Verify continuous scaling (assumed cc/127) and bipolar parameters (Pan, Pitch) over CC.
 2. Peter runs map mode through PLAN. Check that Effect Control/Amount really map to `fxdc`/`fxda`, and how Ensemble Type and the Lines Variation mode select are stored.
 3. Find out why the Crema dropped off USB once (watch for it; it happened right after CC tests mixed with SysEx reads).
