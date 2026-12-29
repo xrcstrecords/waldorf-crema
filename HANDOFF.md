@@ -24,7 +24,8 @@ A complete web parameter editor for Peter's Waldorf Crema: live two-way editing,
 - Repo public, editor on Pages: owner's choice 2026-12-29.
 - The CC map cannot be pushed: no SysEx message writes settings. Plan instead: Peter sets CCs on the unit, the editor learns tag-to-CC by pairing incoming CCs with readbacks, then sends CC for mapped parameters and SysEx for the rest (7-bit only).
 - CC mapping (manual p. 50, verified): turn a dial, Shift+Settings > Map CC > Select, and the next incoming CC is mapped to that dial's parameter. Shift+Settings > Mappings lists and deletes them. Mapped dials send their CC on Send Chan. A SysEx edit does NOT count as the last edited parameter, and any SysEx arriving while the Map CC page is open throws the unit out of it, so the editor must stay silent during mapping. Mappings live in the NVS blob `globals` (namespace `default`, next to `sound-000`…`sound-359`), which no MIDI message reads or writes; offline editing would need ROM download mode and an esptool write.
-- CC 20 on channel 1 (Texture receive is Omni) is mapped to Texture Variation on the unit (2026-12-29).
+- CC 20 on channel 1 (Texture receive is Omni) is mapped to Texture Variation on the unit (2026-12-29). A CC 20 sweep while the sequencer played gave no drops (Peter). But the 512-message sweep took 53.6 s instead of 16 s (sends blocked), the next two `11` reads got no reply, and then the Crema vanished from USB. Not yet known whether it hung or was unplugged. Measure how fast it accepts CC before building CC sending.
+- Do not open the case (screws under the warranty sticker; owner 2026-12-29). So no ROM download mode, no full flash dump and no offline editing of the CC map. CC mappings are made on the unit, with the editor helping (map mode).
 - Never store (`13`) or delete (`14`) presets without Peter's yes for that slot. Never flash a UF2.
 
 ## Next steps
