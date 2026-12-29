@@ -1,72 +1,54 @@
-# Handoff: Waldorf Crema editor
+# Waldorf Crema editor — handoff
 
-**Goal:** a complete web-based parameter editor for Peter's Waldorf Crema. The editor is built and passes tests against a simulator. **It has never been connected to a real Crema.** Your job is to verify it on hardware and fix what differs.
-
-**Status:** active. Hardware tests run on 2026-12-29: the protocol works on firmware 1.00. Checks that need ears and hands are still open (see Hardware results).
+**Status:** active. Protocol verified on the real unit; Peter is trying the lower-load build (deployed 2026-12-29 10:00) for clicks and lag.
 **Updated by:** XMBP14 on 2026-12-29
 
+## Goal
+A complete web parameter editor for Peter's Waldorf Crema: live two-way editing, librarian, display mirror. Done means it runs on the unit without disturbing playback and every value reads like the unit's screen.
+
 ## Where things live
+- GitHub (public, owner's choice; the free plan has no Pages for private repos): https://github.com/xrcstrecords/waldorf-crema
+- Hosted editor: https://xrcstrecords.github.io/waldorf-crema/ . `.github/workflows/pages.yml` deploys only `crema-editor.html`.
+- Gitea mirror (private): http://fidogreen.tail9f4b1.ts.net:9997/aleks/waldorf-crema , remote `gitea`, also in `~/.claude/kit/bin/mirror-sync.sh`. Push to both.
+- Local only, ignored: `CREMA.UF2` (only copy of the firmware, never commit), `Chutney.app`, `_old/`, `.venv/`, `*.syx` backups, `test/hw-out/`.
+- Backups of the unit: `~/Documents/CremaBackups/` (139 presets and the edit buffer, 2026-12-29).
 
-- GitHub (public): https://github.com/xrcstrecords/waldorf-crema. Public by the owner's choice on 2026-12-29, because the free plan has no Pages for private repos.
-- Hosted editor: https://xrcstrecords.github.io/waldorf-crema/ (HTTPS, so Web MIDI works). `.github/workflows/pages.yml` deploys only `crema-editor.html` on each push to main that changes it.
-- Gitea mirror (private): http://fidogreen.tail9f4b1.ts.net:9997/aleks/waldorf-crema. Remote `gitea`; also listed in `~/.claude/kit/bin/mirror-sync.sh`, so pushes to GitHub reach Gitea.
-- Local only, git-ignored: `CREMA.UF2` (the only copy of the firmware, never commit), `Chutney.app`, `_old/` (the earlier editor build and zip).
+## Current state (hardware, firmware 1.00)
+- Works: sound read and write, one-parameter deltas (one packet, ~58 ms; the first edit after a load is a full dump by design), 120 rapid edits with no resync, Fast off, reads in 50–70 ms, preset names and categories for all 139 slots, backup via `12` (does not touch the edit buffer).
+- Fixed: display mirror layout (column-major, see Protocol).
+- Panel moves reach the editor within one read: seen for Variation (`fmo4`), Shape (`ton2`), Animate (`fan4`). On FM sounds Variation sometimes moved `fme4 fmd4 fms4 fmr4 fdc4 ffb4` too. No knob sent a CC. SHIFT functions and preset changes were not observed; unknown whether they were tried.
+- Load problem (Peter): editor drags were laggy and the sequencer clicked and dropped notes. Every finished transfer makes the firmware push all parameters to the engine. The editor now spaces transfers (`gap` 120 ms), stops reading for `quiet` 1000 ms after its own edits, and polls at `rHot` 200 / `rIdle` 1000 ms. Set on the Protocol page, stored in localStorage `crema.load`, with a switch to stop following the unit. Not yet confirmed on the unit.
 
-## Hardware results (2026-12-29, firmware 1.00)
+## Decisions
+- Repo public, editor on Pages: owner's choice 2026-12-29.
+- The CC map cannot be pushed: no SysEx message writes settings. Plan instead: Peter sets CCs on the unit, the editor learns tag-to-CC by pairing incoming CCs with readbacks, then sends CC for mapped parameters and SysEx for the rest (7-bit only).
+- Never store (`13`) or delete (`14`) presets without Peter's yes for that slot. Never flash a UF2.
 
-The unit reports firmware **1.00**; the protocol was read from 0.9 and still matches.
+## Next steps
+1. Peter's verdict on the lower-load build. If it still clicks, find out whether sending or reading causes it (raise `gap`, or turn off following) and tune the defaults.
+2. Rerun `.venv/bin/python test/test_hardware.py` with no other editor tab open.
+3. CC learn and CC sending, once Peter turns CC output on and says where the map is set.
+4. Questions 6 and 7 below, then Rest and Tie in the step editor.
 
-- `probe.py`: 353 parameters, 139 presets, no unknown tags.
-- `probe.py --backup`: 139 sounds, all checksums good. Copies in `~/Documents/CremaBackups/`. Requesting presets with `12` does not change the edit buffer.
-- `probe.py --edit`: full dump OK, readback identical, one-parameter delta (seq 5) OK in 47 ms, restore OK.
-- `test/test_hardware.py` (new; Playwright drives installed Chrome over Web MIDI on localhost, edit buffer only, restores the sound): all pass.
-  - The first edit after loading is a full dump (4 packets, ~350 ms), as designed; after that each edit is one delta packet (~58 ms).
-  - 120 rapid edits arrive as 49 delta packets with no resync. Full-dump mode (Fast off) also works.
-  - A quiet read (`11`) takes 50 to 70 ms.
-  - The preset names from `21` match the backup's names and categories for all 139 slots.
-- **Fixed: display mirror.** The `31` buffer is column-major: 8 bytes per column, column x at bytes x*8 to x*8+7, least significant bit at the top. The old SSD1306 page layout was wrong. `draw()` and the simulator now use the real layout.
-- `test/test_editor.py` (simulator): "Live on sends offline edits" fails now and then, also on the previous build. It is a timing flake in the test, not a hardware issue.
+## Open questions
+1. Does an editor edit audibly change the sound (expected yes; readback confirms the values)?
+2. Where is CC output and the CC map set on the unit, and which parameters can be mapped?
+3. Value formats: Lines Attack, Decay, Detune and Glide show 0.00–1.00 because their curves are not decoded. Compare with the unit and fix `FM`.
+4. How Rest and Tie are stored in sequencer steps: program them, dump, compare.
+5. Do SHIFT functions and preset changes on the unit reach the editor?
 
-- Panel moves (question 2, partly answered): a monitor that read the sound with `11` about 7 times a second saw Texture Variation (`fmo4`, an FM sound), Lines Shape (`ton2`) and Texture Animate (`fan4`) within one read. The first Variation turns also changed `fme4`, `fmd4`, `fms4`, `fmr4`, `fdc4` and `ffb4` together, so on FM sounds Variation may drive several parameters. No CC arrived from any knob. Neither a SHIFT function nor a preset change showed up; it is not yet known whether they were tried.
-
-- **Load problem (question 3, confirmed by Peter):** editing from the editor felt laggy and the sequencer dropped notes and clicked. Every finished transfer makes the firmware push all parameters to the engine, and the old editor sent up to ~17 transfers a second during a drag and read the whole sound up to 20 times a second. The editor now waits `gap` ms between transfers (default 120), does not read for `quiet` ms after its own edits (default 1000), and reads every `rHot` ms (200) after a knob move on the unit or `rIdle` ms (1000) otherwise. All are set on the Protocol page, together with a switch to stop following the unit, and kept in localStorage (`crema.load`). Peter has not yet tried this build on the unit.
-- Two editors (or the editor and `probe.py`) talking to the Crema at once fight over the transfer ID: replies go missing and the editor falls back to full dumps. Close other editor tabs before testing.
-- Planned: CC for live edits. The firmware has no SysEx message that writes settings, so the CC map cannot be pushed. Instead, Peter sets the map on the unit and the editor learns it from incoming CCs paired with readbacks, then sends CC for mapped parameters and SysEx for the rest (CC is 7-bit only). No knob sent a CC during the monitor, so CC output is probably off on the unit.
-- `test/test_editor.py` sets the old fast timings through localStorage. "Live off isolates both sides" and "Live on sends offline edits" fail now and then in the simulator; this was seen before these changes too.
-
-Still open, needs a person at the unit: question 1 (does the sound audibly change), 2 (panel moves reaching the editor), 3 (clicks or dropped notes), 6 (value formats), 7 (Rest and Tie).
-
-## Start here
-
-1. Quit Chutney and any DAW. Connect the Crema by USB and turn it on normally, without holding SHIFT.
-2. `python3 -m venv .venv && .venv/bin/pip install python-rtmidi`
-3. `.venv/bin/python probe.py` (read only). Expect a firmware version, 353 parameters and the preset list.
-4. `.venv/bin/python probe.py --backup` and keep `crema-backup.syx` somewhere safe.
-5. Ask Peter first, because this changes the current sound: `.venv/bin/python probe.py --edit`. It changes the edit buffer only, reads it back, then restores it.
-6. Open `crema-editor.html` in Chrome or Edge, press Connect MIDI, and allow MIDI with SysEx. Safari has no Web MIDI.
-
-## Safety
-
-- Do not store (`0x13`) or delete (`0x14`) presets without Peter's explicit yes for that slot, and only after the backup exists.
-- Never copy a UF2 onto the Crema's bootloader drive. No official Crema update file was available when this was written, so `CREMA.UF2`, read from this unit, is the only copy. The Protein's UF2 has a different family ID and must not be flashed.
-- Opening a file or preset in the editor with Live on replaces the Crema's unsaved edit buffer.
-- Librarian drops are only planned until **Write** is pressed twice. Writing first downloads the affected originals as `crema-before-changes.syx`, then reads every slot back to compare.
-
-## Open questions, in priority order
-
-| # | Question | How to check | If it fails |
-|---|---|---|---|
-| 1 | Do on-screen edits change the sound? The code says yes: a finished transfer posts event `0x19`, which pushes every parameter to the engine. | `--edit` should print PASS. Then hold a note and turn Variation on the Panel tab. | Untick Fast mode on the Protocol page. If that works, make it the default (`L.fast`). |
-| 2 | Do panel moves reach the editor, and how fast? The editor re-reads the sound with `11`, pausing 50 ms between reads while things change and 350 ms when idle. | Turn knobs on the unit and watch the Panel tab. | Read the Protocol page log. Adjust the pauses in `follow()`. |
-| 3 | Does constant reading, or a transfer, cause clicks, dropped notes or a sluggish panel? | Hold a pad for a minute with Live on, then turn knobs on both sides. | Lengthen the pauses in `follow()`; throttle `pump()`. |
-| 4 | Is the display mirror drawn correctly? The byte layout is assumed (SSD1306 pages). | Settings tab, compare with the unit. | Try "Picture looks scrambled", then fix `draw()` in `setPage`. |
-| 5 | Does the preset list decode correctly? | Compare names in the Librarian with the unit. | Recheck message `21`. |
-| 6 | Do displayed values match the Crema's screen? Lines Attack, Decay, Detune and Glide show 0.00 to 1.00 because their curves were not decoded. | Compare several of each type. | Fix the formatter in `FM`. |
-| 7 | How are Rest and Tie stored in sequencer steps? | Program them on the unit, dump, compare. | Then add them to the step editor. |
+## Gotchas
+- Two clients on the Crema at once (two editor tabs, or the editor plus `probe.py` or a test) fight over the transfer ID: edits get no reply and fall back to full dumps. Close the others first.
+- Web MIDI needs Chrome or Edge, and a secure origin (https or localhost); Playwright cannot grant MIDI to `file://`.
+- Opening a file or preset with Live on replaces the unit's unsaved edit buffer.
+- Packet `seq = 1` resets every parameter to default; a one-parameter dump with seq 1 wipes the sound.
+- `test/test_editor.py`: "Live off isolates both sides" and "Live on sends offline edits" fail now and then (simulator timing, seen before the load changes too).
+- Librarian drops are only planned until Write is pressed twice; writing saves `crema-before-changes.syx` first.
+- Edit `re/editor.tpl.html`, then `python3 re/build.py`; never edit `crema-editor.html` by hand.
 
 ## Protocol
 
-Read from the disassembled firmware `crema_v0.9_b5-3-g92038010-dirty`, built 6 October 2026.
+Read from the disassembled firmware `crema_v0.9_b5-3-g92038010-dirty`, built 6 October 2026. The unit runs 1.00 and matches everything tested so far.
 
 **[S]** = confirmed by the seven sample patches. **[F]** = read from firmware code only.
 
@@ -86,7 +68,7 @@ Read from the disassembled firmware `crema_v0.9_b5-3-g92038010-dirty`, built 6 O
 | `14` | to Crema | slot hi, slot lo | **Delete preset** [F] |
 | `20` | to Crema | start hi, lo, count hi, lo | Request names [F] |
 | `21` | from Crema | total, seq, start hi, lo, then 32 bytes per slot: name 24, category 1, zero 7 | Names, up to 31 per message [F] |
-| `30` / `31` | to / from | `31`: total 2, seq, then 512 bytes as 128 little-endian 32-bit words, each in the 5-byte split | Screen copy, 128 x 64, 1 bit [F] |
+| `30` / `31` | to / from | `31`: total 2, seq, then 512 bytes as 128 little-endian 32-bit words, each in the 5-byte split | Screen copy, 128 x 64, 1 bit. Column-major: column x is bytes x*8 to x*8+7, LSB at the top [hardware] |
 | `40` / `41` | to / from | `41`: 12 bytes of ASCII | Firmware version [F] |
 | `0F` | from Crema | code hi, lo, then 5 bytes | Reply: 0 OK, 2 slot, 3 checksum, 4 ref, 5 sequence, 6 range [F] |
 
@@ -136,12 +118,8 @@ Taken from the manual (pages 21 to 39) and the firmware's knob tables. Shift fun
 - `crema-editor.html`: the finished editor, one file. Choose Simulated Crema to run it without hardware.
 - `re/editor.tpl.html`: its source. Edit this, then run `python3 re/build.py`.
 - `probe.py`: hardware check. `--sim` runs it without hardware.
-- `test/test_editor.py`: browser test (`pip install playwright`, uses installed Chrome).
+- `test/test_editor.py`: browser test against the simulator (`pip install playwright`, uses installed Chrome). Sets the old fast timings through localStorage.
+- `test/test_hardware.py`: the editor in Chrome against the real Crema over Web MIDI (served on localhost so MIDI can be granted). Edit buffer only; restores the sound. Output in `test/hw-out/` (ignored).
 - `re/unuf2.py`: `python3 re/unuf2.py CREMA.UF2 payload.bin`.
 - `re/xdis.py`: `python3 re/xdis.py payload.bin 0x420229b8 0x100` (`pip install 'capstone>=6'`). Data between functions can throw it out of step; shift the start by a byte or two.
 - `samples/`: seven patches from the unit. `CREMA.UF2` is not included; Peter has it.
-
-## Already verified
-
-- All seven patches decode, fit the extracted ranges, and rebuild byte for byte.
-- `test/test_editor.py`, in Chrome against the simulator: sound transfer, edits from both sides at once, mouse drags, lost-sync recovery, librarian drag and drop, a write that fails halfway and its retry, the display mirror, and reload. The simulator was written from the same reading of the firmware, so it cannot catch a misreading.
