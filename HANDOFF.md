@@ -69,6 +69,8 @@ A complete web parameter editor for Peter's Waldorf Crema: live two-way editing,
 - Top strip: "Read now" and "Auto read every N s" (default 1 s; `L.follow`, `L.rIdle` in localStorage `crema.load`). The faster read after a panel move (`rHot`) is gone.
 - SysEx from the unit is replies only: MidiSysexController sends names, sound dump, response, screen and firmware version, nothing on a parameter change. Panel moves reach the editor only through polling or mapped CCs.
 - Custom firmware candidates (owner asked; none started, flashing needs Peter's yes): tremolo tempo sync, longer delay limit, exposing hidden FX types in the menus.
+- Patching: `re/patchuf2.py CREMA.UF2 out.UF2 patch.json...` (expected-bytes check, reseals checksum and SHA-256; unpatched output is byte-identical). Test patch `re/patches/version.json` (splash "XRCST 1.00"); not flashed yet, needs Peter's yes.
+- Unit menus (see `re/menu-notes.md`, static only): list pages are 16-byte entry tables at 0x3c0a6a54..0x3c0a6e64, capped at 20 entries, no free DROM to grow them. FX display controls per type: table 0x3c0a7198 (10 types x 4 param indices), editable in place. FX Select popup is hard-coded.
 - BANE found a tempo-synced tremolo path in the Protein that nothing turns on; not checked in the Crema yet.
 
 ## Protocol
