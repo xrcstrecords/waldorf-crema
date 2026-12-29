@@ -11,6 +11,7 @@ A complete web parameter editor for Peter's Waldorf Crema: live two-way editing,
 - Hosted editor: https://xrcstrecords.github.io/waldorf-crema/ . `.github/workflows/pages.yml` deploys only `crema-editor.html`.
 - Gitea mirror (private): http://fidogreen.tail9f4b1.ts.net:9997/aleks/waldorf-crema , remote `gitea`, also in `~/.claude/kit/bin/mirror-sync.sh`. Push to both.
 - Local only, ignored: `CREMA.UF2` (only copy of the firmware, never commit), `Chutney.app`, `_old/`, `.venv/`, `*.syx` backups, `test/hw-out/`.
+- Bootloader drive (SHIFT at power-on): FAT16 volume `CREMA` with only `CREMA.UF2` (5.6 MB), byte-identical to our copy (SHA-256 d01ef84e…). So the image labelled `crema_v0.9_b5-3` is what reports 1.00 over MIDI. No INFO_UF2.TXT, and the drive exposes only the 2.75 MB app area. A full flash dump needs ROM download mode (GPIO0 low at reset, likely inside the case) and read-only esptool.
 - Backups of the unit: `~/Documents/CremaBackups/` (139 presets and the edit buffer, 2026-12-29).
 
 ## Current state (hardware, firmware 1.00)
