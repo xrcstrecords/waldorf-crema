@@ -19,6 +19,8 @@ A complete web parameter editor for Peter's Waldorf Crema: live two-way editing,
 - But every finished SysEx transfer makes the firmware apply the whole sound, which drops notes while the sequencer plays (Peter). Spacing transfers (Protocol page: `gap` 120, `quiet` 1000, `rHot` 200, `rIdle` 1000 ms, localStorage `crema.load`) reduced it but did not cure it.
 - CC path (built and pushed, commit e41c9fc): the editor learns tag-to-CC when a CC from the unit is followed by a readback showing which parameter moved (localStorage `crema.cc`, listed on the Protocol page). Edits to mapped parameters go out as CC only; the rest use SysEx. Map mode (Protocol page) sends no SysEx, repeats the next free CC at 64 every 250 ms, and moves on when the unit sends that CC back. `test/test_cc.py` passes on hardware.
 - Mapped on the unit: CC 20 = Texture Type (`txvr`). Stepped parameters take CC as `round(cc*(steps-1)/127)`. A CC sweep during sequencer playback had no drops. The Crema takes 50 back-to-back CCs fine.
+- The Crema maps a CC to a parameter (tag), not to a dial: CC 70 mapped while a wavetable sound was selected moves `wtp3` even when Type is Streichfett. Continuous parameters take exactly `cc/127` (0, 40, 127 tested on `wtp3`). Mapped on the unit so far: CC 20 = `txvr`, CC 70 = `wtp3`.
+- Suggested map (`PLAN` in the template, 54 entries, owner asked for it 2026-12-29): only panel dials and their SHIFT functions, one CC per engine for engine-dependent dials (Variation, Animate, Depth, Attack, Decay, Sustain, Release, Pitch, Volume). Everything else stays on SysEx. Map mode walks PLAN in order, says which engine's sound to select, records tag=CC when the unit sends the CC back, and has Skip. Effect Control/Amount are assumed to be `fxdc`/`fxda`; unverified.
 - Panel moves reach the editor within one read (Type, Shape `ton2`, Animate `fan4`, Variation `fmo4` seen).
 - After one test the Crema dropped off USB (cause unknown). After a power cycle all 139 presets matched the backup.
 
@@ -31,7 +33,7 @@ A complete web parameter editor for Peter's Waldorf Crema: live two-way editing,
 
 ## Next steps
 1. Peter tries map mode on a continuous dial (Variation or Filter), then drags it in the editor while the sequencer plays. Verify continuous scaling (assumed cc/127) and bipolar parameters (Pan, Pitch) over CC.
-2. Offered, awaiting answer: a fixed CC table with standard numbers (e.g. cutoff 74, avoid it in MPE mode) instead of the next free number, as winihh/protein-editor does.
+2. Peter runs map mode through PLAN. Check that Effect Control/Amount really map to `fxdc`/`fxda`, and how Ensemble Type and the Lines Variation mode select are stored.
 3. Find out why the Crema dropped off USB once (watch for it; it happened right after CC tests mixed with SysEx reads).
 4. Value formats (open question 2), Rest and Tie (3).
 5. Fix the flaky simulator tests.
