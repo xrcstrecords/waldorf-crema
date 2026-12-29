@@ -11,7 +11,7 @@ with sync_playwright() as pw:
     c=b.new_context(viewport={'width':1360,'height':1000},accept_downloads=True);g=c.new_page();er=[]
     g.on('pageerror',lambda e:er.append(str(e)))
     # the simulator tests were timed for the old fast polling; keep that here
-    c.add_init_script("localStorage.setItem('crema.load',JSON.stringify({gap:0,quiet:0,rIdle:350,rHot:50,follow:true}))");g.goto('file://'+R+'/crema-editor.html')
+    c.add_init_script("localStorage.setItem('crema.load',JSON.stringify({gap:0,quiet:0,rIdle:100,rHot:50,follow:true}))");g.goto('file://'+R+'/crema-editor.html')
     for f in fs:
         d=list(open(f,'rb').read());ok('round trip '+os.path.basename(f),g.evaluate('''d=>{const a=new Asm();let s;const ms=splitSyx(new Uint8Array(d));for(const m of ms)s=a.feed(m)||s;const o=packets(s,ms[0][3],ms[0][5]).flat();return o.length===d.length&&o.every((x,i)=>x===d[i])}''',d))
     g.set_input_files('#file',fs);g.wait_for_timeout(200)

@@ -39,7 +39,7 @@ pre{font:12px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wra
 </style></head><body>
 <header><div class="row"><h1>Crema Editor</h1>
 <button id="conn">Connect MIDI</button><select id="port" aria-label="Device"><option value="">No device</option></select>
-<button id="get" disabled>Get sound</button><button id="send" disabled>Send sound</button>
+<button id="get" disabled title="Read the sound from the Crema now">Read now</button><label class="c" title="Read the sound from the Crema at this interval to pick up dial moves on the unit. Each read makes the Crema send the whole sound; raise the interval if notes drop."><input type="checkbox" id="auto">Auto read every</label><input type="number" id="every" min="0.2" max="60" step="0.1" aria-label="Seconds between automatic reads" style="width:4.5em"><span class="u">s</span><button id="send" disabled>Send sound</button>
 <label class="c" title="Edits go to the Crema, and knobs you turn on the Crema show up here"><input type="checkbox" id="live" checked>Live, both ways</label><span class="sp"></span>
 <button id="undo" disabled>Undo</button><button id="redo" disabled>Redo</button>
 <button id="open">Open .syx</button><button id="save">Save .syx</button><input type="file" id="file" accept=".syx" multiple hidden></div>
@@ -180,7 +180,7 @@ function mapNext(first,skip){const m=CC.mapping;if(!first&&!skip){const r=PLAN[m
  stat(`Next: ${r[0]}${r[3]?' — select '+ENG[r[3]]+' first':''}. Turn that dial, Shift+Settings > Map CC > Select, leave the menu and nudge the dial. Sending CC ${r[2]}.`);if(tab==='Protocol')render()}
 function mapStop(){const m=CC.mapping;if(!m)return;clearInterval(m.iv);CC.mapping=null;L.hold=false;
  stat(m.done.length?`Mapped ${m.done.length}: ${m.done.join(', ')}.`:'Mapping stopped.');if(tab==='Protocol')render()}
-async function follow(){for(;;){await sleep(Date.now()-L.hot<2500?L.rHot:L.rIdle);
+async function follow(){for(;;){await sleep(L.rIdle);
  if(!L.follow||Date.now()-L.mine<L.quiet)continue;
  if(!L.out||L.hold||!$('live').checked||document.hidden||L.busy||L.full||L.dirty.size)continue;
  const s=await lock(()=>L.hold||L.full||L.dirty.size?0:readQuiet());if(s===0)continue;
@@ -281,9 +281,8 @@ Protocol:['--ac',()=>[el('section',{},el('h2',{},'CC mapping'),el('p',{class:'no
   el('div',{class:'row'},...(CC.mapping?[el('button',{onclick:mapStop},'Stop mapping'),el('button',{onclick:()=>mapNext(false,true)},'Skip '+PLAN[CC.mapping.i][0])]:[el('button',{onclick:mapStart},'Start mapping')]),
    el('label',{class:'f'},'CC channel',(()=>{const i=el('input',{type:'number',min:1,max:16,value:CC.ch+1,onchange:()=>{CC.ch=Math.max(0,Math.min(15,(+i.value||1)-1));saveCC()}});return i})())),
   el('p',{class:'note'},`Suggested map: ${PLAN.filter(r=>ccOf(r[1])!=null).length} of ${PLAN.length} done. Mapping walks through the rest in order; engine-dependent dials need a sound of that engine selected.`),Object.keys(CC.map).length?el('ul',{},...Object.entries(CC.map).sort((a,b)=>a[1]-b[1]).map(([t,n])=>el('li',{},`CC ${n}: ${BY[t]?.n||t} `,el('button',{onclick:()=>{delete CC.map[t];saveCC();render()}},'Forget')))):el('p',{class:'note'},'No mapped parameters learned yet. Turn a mapped dial on the Crema while connected.')),el('section',{},el('h2',{},'Live editing'),el('p',{class:'note'},'Fast mode sends only the values you change. Turn it off if live edits do not reach the sound; every change then sends the whole sound.'),el('label',{class:'c'},(()=>{const c=el('input',{type:'checkbox',id:'fast',onchange:()=>{L.fast=c.checked;L.sync=false}});c.checked=L.fast;return c})(),'Fast mode')),
- el('section',{},el('h2',{},'Load on the Crema'),el('p',{class:'note'},'Each edit makes the Crema reload every parameter, and each read makes it send the whole sound. If notes drop or click while you edit, raise these numbers, or stop following the Crema.'),
-  el('label',{class:'c'},(()=>{const c=el('input',{type:'checkbox',id:'follow',onchange:()=>{L.follow=c.checked;saveLoad()}});c.checked=L.follow;return c})(),'Follow knob moves on the Crema'),
-  ...[['gap','Pause between edits sent (ms)',20,1000],['quiet','No reading for this long after an edit here (ms)',0,5000],['rHot','Read every (ms) after a knob move on the Crema',50,2000],['rIdle','Read every (ms) when idle',200,10000]].map(([k,t,a,b])=>el('label',{class:'f'},t,(()=>{const i=el('input',{type:'number',id:'ld-'+k,min:a,max:b,step:10,value:L[k],onchange:()=>{L[k]=Math.max(a,Math.min(b,+i.value||L[k]));i.value=L[k];saveLoad()}});return i})()))),el('section',{},el('h2',{},'MIDI messages'),el('pre',{id:'log'},logs.join('\n')||'Nothing sent or received yet.'))]]};
+ el('section',{},el('h2',{},'Load on the Crema'),el('p',{class:'note'},'Each edit makes the Crema reload every parameter. If notes drop or click while you edit, raise these numbers. Automatic reads are set in the top strip.'),
+  ...[['gap','Pause between edits sent (ms)',20,1000],['quiet','No reading for this long after an edit here (ms)',0,5000]].map(([k,t,a,b])=>el('label',{class:'f'},t,(()=>{const i=el('input',{type:'number',id:'ld-'+k,min:a,max:b,step:10,value:L[k],onchange:()=>{L[k]=Math.max(a,Math.min(b,+i.value||L[k]));i.value=L[k];saveLoad()}});return i})()))),el('section',{},el('h2',{},'MIDI messages'),el('pre',{id:'log'},logs.join('\n')||'Nothing sent or received yet.'))]]};
 function seqSec(){const s=sec('Steps','sqln','sqdi','sqre','sqsc','sqrt');const rng=el('select',{'aria-label':'Pitch range'},...[12,24,48].map(n=>el('option',{value:n},'±'+n+' semitones')));rng.value=seqSec.r||24;
  s.append(el('div',{style:'height:14px'}));let cur=0;[['p','Pitch',130],['v','Velocity',70],['a','Param 1',56],['b','Param 2',56]].forEach(([k,l,h])=>{
  const read=el('span'),c=el('canvas',{height:h*2,tabindex:0,role:'slider','aria-label':l+' steps','data-id':'sq'+k,style:`height:${h}px`}),T=i=>'S'+k+String(i).padStart(2,'0'),R=()=>k==='p'?+rng.value:.5;
@@ -401,7 +400,10 @@ function choose(){const v=$('port').value;if(L.inp)L.inp.onmidimessage=null;L.ou
  render();if(L.out){L.ref=L.ref%126+1;tx(frame([127,0x40,L.ref]));setTimeout(()=>run(null,getS)(),150)}else stat('No device selected.')}
 const getS=async()=>{const s=await request([0x11]);load(s,`Loaded ${s.name} from the Crema.`+(L.fw?' Firmware '+L.fw+'.':''))};
 $('conn').onclick=run($('conn'),async()=>{if(!navigator.requestMIDIAccess)throw Error('This browser has no Web MIDI. Use Chrome or Edge on a computer.');try{L.acc=await navigator.requestMIDIAccess({sysex:true})}catch(e){throw Error('MIDI access was refused. Allow MIDI and SysEx for this page, then try again.')}L.acc.onstatechange=ports;ports();if(!L.out)stat('MIDI is on, but no Crema was found. Pick its port from the list.',1)});
-$('port').onchange=choose;$('get').onclick=run($('get'),getS);
+$('port').onchange=choose;$('auto').checked=L.follow;$('every').value=L.rIdle/1000;
+$('auto').onchange=()=>{L.follow=$('auto').checked;saveLoad()};
+$('every').onchange=()=>{const v=Math.max(.2,Math.min(60,+$('every').value||1));$('every').value=v;L.rIdle=Math.round(v*1000);saveLoad()};
+$('get').onclick=run($('get'),getS);
 $('send').onclick=run($('send'),async()=>{const c=await lock(()=>sendFull(S));if(c)throw Error('Not sent: '+why(c)+'.');stat(`Sent ${S.name}.`)});
 $('undo').onclick=()=>step(undo,redo,'a');$('redo').onclick=()=>step(redo,undo,'b');
 $('name').oninput=()=>S.name=$('name').value;$('cat').onchange=()=>S.cat=+$('cat').value;
