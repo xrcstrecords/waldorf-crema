@@ -1,6 +1,6 @@
 # Waldorf Crema editor — handoff
 
-**Status:** active. Editor works on the unit; live edits go out as CC where mapped (SysEx edits cause dropouts). Firmware is decompiled (`re/work/ALL.c`); the delay already has tempo sync. Waiting for Peter to try map mode and the synced delay.
+**Status:** active. Editor works on the unit; live edits go out as CC where mapped (SysEx edits cause dropouts). Firmware decompiled; hidden FX parameters and types confirmed on hardware. Panel page restyled to match the unit (2026-12-29). Waiting for Peter to try map mode and the synced delay.
 **Updated by:** XMBP14 on 2026-12-29
 
 ## Goal
@@ -33,7 +33,7 @@ A complete web parameter editor for Peter's Waldorf Crema: live two-way editing,
 - Never store (`13`) or delete (`14`) presets without Peter's yes for that slot.
 
 ## Next steps
-0. On the unit: FX 1 = Delay, Sync on (`dlsy`), ratios via the editor Effects page; confirm it follows the sequencer tempo.
+0. Optional: a variant menu (Delay 1/2/3 etc.) that writes the firmware preset values; Peter has not decided. On the unit: FX 1 = Delay, Sync on (`dlsy`), ratios via the editor Effects page; confirm it follows the sequencer tempo.
 1. Peter tries map mode on a continuous dial (Variation or Filter), then drags it in the editor while the sequencer plays. Verify continuous scaling (assumed cc/127) and bipolar parameters (Pan, Pitch) over CC.
 2. Peter runs map mode through PLAN. Check that Effect Control/Amount really map to `fxdc`/`fxda`, and how Ensemble Type and the Lines Variation mode select are stored.
 3. Find out why the Crema dropped off USB once (watch for it; it happened right after CC tests mixed with SysEx reads).
@@ -136,7 +136,8 @@ Taken from the manual (pages 21 to 39) and the firmware's knob tables. Shift fun
 - ESP32-S3, ESP-IDF 5.5.1, project `Chutney_Firmware`. The image is not encrypted and its SHA-256 is valid. UF2 family ID is `0x12e60030`.
 - Tag table: file offset `0xaf724`, 353 records of 28 bytes. SysEx dispatcher: around `0x420229b8`. Sound receive: around `0x420222d3`. Sound send: around `0x42021b1b`.
 - Texture type picks the engine: 0 strings (tags ending in 1), 1 to 17 wavetable (3), 18 to 23 FM (4). Lines uses 2.
-- The firmware also lists Compressor and EQ effect types, but the published specs don't. The editor leaves them out, along with the internal voice-mode, voice-count and active flags. All of these are preserved on load and save.
+- Compressor and EQ effect types exist and work (both slots accept all 10 types). The editor hides only the internal voice-mode, voice-count and active flags, which are preserved on load and save.
+- Numbered FX variants (Chorus/Flanger/Phaser/Delay 1-3) are a firmware table at 0x3c0a6eb4: 16-byte entries {type, name, list ptr, count}, lists of (param index = JSON order + 100, float). They only preset the hidden parameters. Animate is a fixed-destination LFO per engine, no sync.
 
 ## Files
 
@@ -148,4 +149,5 @@ Taken from the manual (pages 21 to 39) and the firmware's knob tables. Shift fun
 - `test/test_hardware.py`: the editor in Chrome against the real Crema over Web MIDI (served on localhost so MIDI can be granted). Edit buffer only; restores the sound. Output in `test/hw-out/` (ignored).
 - `re/unuf2.py`: `python3 re/unuf2.py CREMA.UF2 payload.bin`.
 - `re/xdis.py`: `python3 re/xdis.py payload.bin 0x420229b8 0x100` (`pip install 'capstone>=6'`). Data between functions can throw it out of step; shift the start by a byte or two.
+- Panel page art: `panelPage()` in the template (curves via `line()`, labels `sk()`, buttons `pb()`, screws, wordmark, `xrcst` on the lip; CSS classes silk, pbtn, plab, screw, brand, xlogo). Coordinates are face pixels (1290 x 628). Insert CSS before `.face svg.env`, not inside it.
 - `samples/`: seven patches from the unit. `CREMA.UF2` is not included; Peter has it.
