@@ -2,6 +2,16 @@
 
 **Goal:** a complete web-based parameter editor for Peter's Waldorf Crema. The editor is built and passes tests against a simulator. **It has never been connected to a real Crema.** Your job is to verify it on hardware and fix what differs.
 
+**Status:** active. Editor built, never tested on hardware. Next: hardware verification (Start here).
+**Updated by:** XMBP14 on 2026-12-29
+
+## Where things live
+
+- GitHub (public): https://github.com/xrcstrecords/waldorf-crema. Public by the owner's choice on 2026-12-29, because the free plan has no Pages for private repos.
+- Hosted editor: https://xrcstrecords.github.io/waldorf-crema/ (HTTPS, so Web MIDI works). `.github/workflows/pages.yml` deploys only `crema-editor.html` on each push to main that changes it.
+- Gitea mirror (private): http://fidogreen.tail9f4b1.ts.net:9997/aleks/waldorf-crema. Remote `gitea`; also listed in `~/.claude/kit/bin/mirror-sync.sh`, so pushes to GitHub reach Gitea.
+- Local only, git-ignored: `CREMA.UF2` (the only copy of the firmware, never commit), `Chutney.app`, `_old/` (the earlier editor build and zip).
+
 ## Start here
 
 1. Quit Chutney and any DAW. Connect the Crema by USB and turn it on normally, without holding SHIFT.
