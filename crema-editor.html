@@ -37,6 +37,7 @@ section h2{font-size:14px;margin:0 0 12px;color:var(--ink);font-weight:600;displ
 #scr{width:100%;max-width:512px;image-rendering:pixelated;background:#0b0d0f;border-radius:6px;display:block}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--pan2);vertical-align:top}th{color:var(--mut);font-weight:500}
 pre{font:12px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;max-height:60vh;overflow:auto}
 .note{color:var(--mut);max-width:70ch;margin:0 0 10px}label.c{display:inline-flex;gap:6px;align-items:center;color:var(--mut)}label.c input{min-height:0}
+.warn{margin-top:8px;padding:4px 10px;border-left:3px solid #e0a040;background:rgba(224,160,64,.12);color:#f0c070;font-size:13px}
 </style></head><body>
 <header><div class="row"><h1>Crema Editor</h1>
 <button id="conn">Connect MIDI</button><select id="port" aria-label="Device"><option value="">No device</option></select>
@@ -45,6 +46,7 @@ pre{font:12px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wra
 <button id="undo" disabled>Undo</button><button id="redo" disabled>Redo</button>
 <button id="open">Open .syx</button><button id="save">Save .syx</button><input type="file" id="file" accept=".syx" multiple hidden></div>
 <div class="row" style="margin-top:8px"><input id="name" maxlength="23" aria-label="Sound name" spellcheck="false"><select id="cat" aria-label="Category"></select><button id="init">Init</button></div>
+<div id="warn" class="warn">Warning: changing a parameter here makes the Crema reload the whole sound, which can drop notes while it plays. Parameters mapped to a CC (Protocol page) do not.</div>
 <div id="stat" role="status">Connect the Crema over USB, or pick the simulator to look around.</div>
 <nav role="tablist" id="nav"></nav></header><main id="main"></main>
 <script>
