@@ -1,0 +1,8 @@
+[
+ {
+  "addr": "0x3c065c2c",
+  "old": "56657273696f6e2025642e2530326400",
+  "new": "58524353542025642e25303264000000",
+  "note": "Version text shows XRCST 1.00 (test patch: proves flashing and recovery)"
+ }
+]
