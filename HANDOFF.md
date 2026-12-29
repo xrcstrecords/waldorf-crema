@@ -29,6 +29,11 @@ The unit reports firmware **1.00**; the protocol was read from 0.9 and still mat
 
 - Panel moves (question 2, partly answered): a monitor that read the sound with `11` about 7 times a second saw Texture Variation (`fmo4`, an FM sound), Lines Shape (`ton2`) and Texture Animate (`fan4`) within one read. The first Variation turns also changed `fme4`, `fmd4`, `fms4`, `fmr4`, `fdc4` and `ffb4` together, so on FM sounds Variation may drive several parameters. No CC arrived from any knob. Neither a SHIFT function nor a preset change showed up; it is not yet known whether they were tried.
 
+- **Load problem (question 3, confirmed by Peter):** editing from the editor felt laggy and the sequencer dropped notes and clicked. Every finished transfer makes the firmware push all parameters to the engine, and the old editor sent up to ~17 transfers a second during a drag and read the whole sound up to 20 times a second. The editor now waits `gap` ms between transfers (default 120), does not read for `quiet` ms after its own edits (default 1000), and reads every `rHot` ms (200) after a knob move on the unit or `rIdle` ms (1000) otherwise. All are set on the Protocol page, together with a switch to stop following the unit, and kept in localStorage (`crema.load`). Peter has not yet tried this build on the unit.
+- Two editors (or the editor and `probe.py`) talking to the Crema at once fight over the transfer ID: replies go missing and the editor falls back to full dumps. Close other editor tabs before testing.
+- Planned: CC for live edits. The firmware has no SysEx message that writes settings, so the CC map cannot be pushed. Instead, Peter sets the map on the unit and the editor learns it from incoming CCs paired with readbacks, then sends CC for mapped parameters and SysEx for the rest (CC is 7-bit only). No knob sent a CC during the monitor, so CC output is probably off on the unit.
+- `test/test_editor.py` sets the old fast timings through localStorage. "Live off isolates both sides" and "Live on sends offline edits" fail now and then in the simulator; this was seen before these changes too.
+
 Still open, needs a person at the unit: question 1 (does the sound audibly change), 2 (panel moves reaching the editor), 3 (clicks or dropped notes), 6 (value formats), 7 (Rest and Tie).
 
 ## Start here

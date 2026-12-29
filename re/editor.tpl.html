@@ -96,7 +96,10 @@ class Sim{constructor(){this.s=initSound();this.s.name='Simulator';this.lib=[];f
 const sim=new Sim();
 /* ---------- link ---------- */
 const ERR={2:'invalid preset slot',3:'checksum error',4:'wrong transfer id',5:'packet out of order',6:'invalid preset range'};
-const L={acc:null,out:null,inp:null,ref:1,seq:0,sync:false,full:false,hold:false,dev:null,off:false,hot:0,miss:0,wait:null,busy:false,fast:true,dirty:new Set(),fw:''};
+const L={acc:null,out:null,inp:null,ref:1,seq:0,sync:false,full:false,hold:false,dev:null,off:false,hot:0,miss:0,wait:null,busy:false,fast:true,dirty:new Set(),fw:'',mine:0,
+ /* load on the Crema: every finished transfer pushes all parameters to the engine, and every read serialises the whole sound */
+ gap:120,quiet:1000,rIdle:1000,rHot:200,follow:true,...JSON.parse(localStorage.getItem('crema.load')||'{}')};
+const saveLoad=()=>localStorage.setItem('crema.load',JSON.stringify({gap:L.gap,quiet:L.quiet,rIdle:L.rIdle,rHot:L.rHot,follow:L.follow}));
 let S=initSound(),asm=new Asm(),names=[],tab='Panel',logs=[],undo=[],redo=[],onSound=null,onNames=null,onScreen=null;
 const hex=m=>m.slice(0,28).map(x=>x.toString(16).padStart(2,'0')).join(' ')+(m.length>28?` … (${m.length} bytes)`:'');
 function log(d,m){logs.push(d+' '+hex(m));if(logs.length>200)logs.shift();const p=$('log');if(p)p.textContent=logs.join('\n')}
@@ -120,7 +123,8 @@ async function pump(){if(pumping)return;pumping=true;let fails=0;
  while((L.dirty.size||L.full)&&L.out&&$('live').checked){let tags=[],full=false;
   /* values are taken inside the lock, so a read-back can never overwrite an edit that is still waiting */
   const c=await lock(()=>{tags=[...L.dirty].slice(0,90);full=L.full||!(L.fast&&L.sync&&L.seq<126);if(full){L.dirty.clear();L.full=false;return sendFull(S)}tags.forEach(t=>L.dirty.delete(t));return sendDelta(tags)});
-  if(c){L.full=true;if(++fails>2){L.dirty.clear();L.full=false;stat('Edit not received: '+why(c)+'.',1);break}}else fails=0}
+  if(c){L.full=true;if(++fails>2){L.dirty.clear();L.full=false;stat('Edit not received: '+why(c)+'.',1);break}}else fails=0
+  await sleep(L.gap)}
  pumping=false}
 /* Crema to editor: read the current sound over and over and take over what changed. The request reuses the
    current transfer id, so the packet count for fast edits stays valid. */
@@ -133,7 +137,8 @@ function adopt(s){if(L.full)return;const ed=document.activeElement===$('name');
  const l=ch[0];stat(ch.length===1?`${l.n}: ${fmt(l,S.v[l.t])}`:ch.length+' values changed on the Crema.');hist();
  if(ch.some(p=>STRUCT.includes(p.t))&&!held)render();else ch.forEach(p=>(W[p.t]||[]).forEach(f=>f()));
  ch.forEach(p=>{const e=document.querySelector(`.k[data-id="${p.t}"]`);if(e){e.classList.add('hw');clearTimeout(e._h);e._h=setTimeout(()=>e.classList.remove('hw'),700)}})}
-async function follow(){for(;;){await sleep(Date.now()-L.hot<2500?50:350);
+async function follow(){for(;;){await sleep(Date.now()-L.hot<2500?L.rHot:L.rIdle);
+ if(!L.follow||Date.now()-L.mine<L.quiet)continue;
  if(!L.out||L.hold||!$('live').checked||document.hidden||L.busy||L.full||L.dirty.size)continue;
  const s=await lock(()=>L.hold||L.full||L.dirty.size?0:readQuiet());if(s===0)continue;
  if(s){if(L.miss>2)stat('The Crema is answering again.');L.miss=0;adopt(s)}else if(++L.miss===3)stat('The Crema stopped answering. Still trying.',1);if(L.miss>2)await sleep(1500)}}
@@ -149,7 +154,7 @@ const BIP=new Set(['wam3','fam3','fme4','rvco']);
 const fmt=(p,v)=>p.f?FM[p.f](v):p.e?p.e[v]??'?':p.s?''+v:BIP.has(p.t)?(v>.5?'+':'')+(2*v-1).toFixed(2):v.toFixed(2);
 function setV(t,v,o={}){const p=BY[t];v=Math.max(0,Math.min(p.s?p.s-1:1,p.s?Math.round(v):Math.fround(v)));const old=S.v[t];if(old===v)return;
  const u=undo[undo.length-1];if(!o.hist){if(u&&u.t===t&&Date.now()-u.at<700){u.b=v;u.at=Date.now()}else undo.push({t,a:old,b:v,at:Date.now()});redo.length=0;if(undo.length>500)undo.shift()}
- S.v[t]=v;(W[t]||[]).forEach(f=>f());hist();if($('live').checked&&L.out){L.dirty.add(t);L.hot=Date.now();pump()}else L.off=true;if(STRUCT.includes(t)){if(held){later=true;return}const f=document.activeElement?.dataset?.id;render();f&&document.querySelector(`[data-id="${f}"]`)?.focus()}}
+ S.v[t]=v;(W[t]||[]).forEach(f=>f());hist();if($('live').checked&&L.out){L.dirty.add(t);L.mine=Date.now();pump()}else L.off=true;if(STRUCT.includes(t)){if(held){later=true;return}const f=document.activeElement?.dataset?.id;render();f&&document.querySelector(`[data-id="${f}"]`)?.focus()}}
 function hist(){$('undo').disabled=!undo.length;$('redo').disabled=!redo.length}
 function step(a,b,k){const u=a.pop();if(!u)return;b.push(u);u.at=0;setV(u.t,u[k],{hist:1});hist()}
 /* ---------- widgets ---------- */
@@ -222,7 +227,10 @@ Sequencer:['--sq',()=>[sec('Mode','asmd',['txas','Texture'],['lnas','Lines'],'tb
  ...(S.v.asmd===2?[seqSec()]:[sec('Arpeggiator','aral','aroc',['rhpt','Rhythm pattern'],['arre','Reset after'])]),sec('Chords','chmd','chty',['chsc','Scale chord'],'scty')]],
 Librarian:['',libPage],
 Settings:['',setPage],
-Protocol:['--ac',()=>[el('section',{},el('h2',{},'Live editing'),el('p',{class:'note'},'Fast mode sends only the values you change. Turn it off if live edits do not reach the sound; every change then sends the whole sound.'),el('label',{class:'c'},(()=>{const c=el('input',{type:'checkbox',id:'fast',onchange:()=>{L.fast=c.checked;L.sync=false}});c.checked=L.fast;return c})(),'Fast mode')),el('section',{},el('h2',{},'MIDI messages'),el('pre',{id:'log'},logs.join('\n')||'Nothing sent or received yet.'))]]};
+Protocol:['--ac',()=>[el('section',{},el('h2',{},'Live editing'),el('p',{class:'note'},'Fast mode sends only the values you change. Turn it off if live edits do not reach the sound; every change then sends the whole sound.'),el('label',{class:'c'},(()=>{const c=el('input',{type:'checkbox',id:'fast',onchange:()=>{L.fast=c.checked;L.sync=false}});c.checked=L.fast;return c})(),'Fast mode')),
+ el('section',{},el('h2',{},'Load on the Crema'),el('p',{class:'note'},'Each edit makes the Crema reload every parameter, and each read makes it send the whole sound. If notes drop or click while you edit, raise these numbers, or stop following the Crema.'),
+  el('label',{class:'c'},(()=>{const c=el('input',{type:'checkbox',id:'follow',onchange:()=>{L.follow=c.checked;saveLoad()}});c.checked=L.follow;return c})(),'Follow knob moves on the Crema'),
+  ...[['gap','Pause between edits sent (ms)',20,1000],['quiet','No reading for this long after an edit here (ms)',0,5000],['rHot','Read every (ms) after a knob move on the Crema',50,2000],['rIdle','Read every (ms) when idle',200,10000]].map(([k,t,a,b])=>el('label',{class:'f'},t,(()=>{const i=el('input',{type:'number',id:'ld-'+k,min:a,max:b,step:10,value:L[k],onchange:()=>{L[k]=Math.max(a,Math.min(b,+i.value||L[k]));i.value=L[k];saveLoad()}});return i})()))),el('section',{},el('h2',{},'MIDI messages'),el('pre',{id:'log'},logs.join('\n')||'Nothing sent or received yet.'))]]};
 function seqSec(){const s=sec('Steps','sqln','sqdi','sqre','sqsc','sqrt');const rng=el('select',{'aria-label':'Pitch range'},...[12,24,48].map(n=>el('option',{value:n},'±'+n+' semitones')));rng.value=seqSec.r||24;
  s.append(el('div',{style:'height:14px'}));let cur=0;[['p','Pitch',130],['v','Velocity',70],['a','Param 1',56],['b','Param 2',56]].forEach(([k,l,h])=>{
  const read=el('span'),c=el('canvas',{height:h*2,tabindex:0,role:'slider','aria-label':l+' steps','data-id':'sq'+k,style:`height:${h}px`}),T=i=>'S'+k+String(i).padStart(2,'0'),R=()=>k==='p'?+rng.value:.5;
