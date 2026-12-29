@@ -27,6 +27,8 @@ The unit reports firmware **1.00**; the protocol was read from 0.9 and still mat
 - **Fixed: display mirror.** The `31` buffer is column-major: 8 bytes per column, column x at bytes x*8 to x*8+7, least significant bit at the top. The old SSD1306 page layout was wrong. `draw()` and the simulator now use the real layout.
 - `test/test_editor.py` (simulator): "Live on sends offline edits" fails now and then, also on the previous build. It is a timing flake in the test, not a hardware issue.
 
+- Panel moves (question 2, partly answered): a monitor that read the sound with `11` about 7 times a second saw Texture Variation (`fmo4`, an FM sound), Lines Shape (`ton2`) and Texture Animate (`fan4`) within one read. The first Variation turns also changed `fme4`, `fmd4`, `fms4`, `fmr4`, `fdc4` and `ffb4` together, so on FM sounds Variation may drive several parameters. No CC arrived from any knob. Neither a SHIFT function nor a preset change showed up; it is not yet known whether they were tried.
+
 Still open, needs a person at the unit: question 1 (does the sound audibly change), 2 (panel moves reaching the editor), 3 (clicks or dropped notes), 6 (value formats), 7 (Rest and Tie).
 
 ## Start here
