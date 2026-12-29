@@ -1,6 +1,6 @@
 # Waldorf Crema editor — handoff
 
-**Status:** active. Protocol verified on the real unit; Peter is trying the lower-load build (deployed 2026-12-29 10:00) for clicks and lag.
+**Status:** active. Editor works on the unit; live edits now go out as CC for parameters mapped on the Crema (SysEx edits cause dropouts). Waiting for Peter to try map mode and a continuous CC parameter.
 **Updated by:** XMBP14 on 2026-12-29
 
 ## Goal
@@ -10,45 +10,48 @@ A complete web parameter editor for Peter's Waldorf Crema: live two-way editing,
 - GitHub (public, owner's choice; the free plan has no Pages for private repos): https://github.com/xrcstrecords/waldorf-crema
 - Hosted editor: https://xrcstrecords.github.io/waldorf-crema/ . `.github/workflows/pages.yml` deploys only `crema-editor.html`.
 - Gitea mirror (private): http://fidogreen.tail9f4b1.ts.net:9997/aleks/waldorf-crema , remote `gitea`, also in `~/.claude/kit/bin/mirror-sync.sh`. Push to both.
-- Local only, ignored: `CREMA.UF2` (only copy of the firmware, never commit), `Chutney.app`, `_old/`, `.venv/`, `*.syx` backups, `test/hw-out/`.
-- Bootloader drive (SHIFT at power-on): FAT16 volume `CREMA` with only `CREMA.UF2` (5.6 MB), byte-identical to our copy (SHA-256 d01ef84e…). So the image labelled `crema_v0.9_b5-3` is what reports 1.00 over MIDI. No INFO_UF2.TXT, and the drive exposes only the 2.75 MB app area. A full flash dump needs ROM download mode (GPIO0 low at reset, likely inside the case) and read-only esptool.
+- Local only, ignored: `CREMA.UF2` (only copy of the firmware, never commit), `Chutney.app`, `_old/`, `.venv/`, `*.syx`, `test/hw-out/`.
 - Backups of the unit: `~/Documents/CremaBackups/` (139 presets and the edit buffer, 2026-12-29).
+- Manual: `Crema_Manual_EN.pdf` from the Manual link on waldorfmusic.com/crema (Nextcloud share; append `/download`). CC mapping is on p. 50, MIDI settings on pp. 45–49.
 
 ## Current state (hardware, firmware 1.00)
-- Works: sound read and write, one-parameter deltas (one packet, ~58 ms; the first edit after a load is a full dump by design), 120 rapid edits with no resync, Fast off, reads in 50–70 ms, preset names and categories for all 139 slots, backup via `12` (does not touch the edit buffer).
-- Fixed: display mirror layout (column-major, see Protocol).
-- Panel moves reach the editor within one read: seen for Variation (`fmo4`), Shape (`ton2`), Animate (`fan4`). On FM sounds Variation sometimes moved `fme4 fmd4 fms4 fmr4 fdc4 ffb4` too. No knob sent a CC. SHIFT functions and preset changes were not observed; unknown whether they were tried.
-- Load problem (Peter): editor drags were laggy and the sequencer clicked and dropped notes. Every finished transfer makes the firmware push all parameters to the engine. The editor now spaces transfers (`gap` 120 ms), stops reading for `quiet` 1000 ms after its own edits, and polls at `rHot` 200 / `rIdle` 1000 ms. Set on the Protocol page, stored in localStorage `crema.load`, with a switch to stop following the unit. Not yet confirmed on the unit.
+- SysEx works: sound read and write, one-parameter deltas (~58 ms; the first edit after a load is a full dump by design), 120 rapid edits with no resync, reads in 50–70 ms, preset names and categories for all 139 slots, backup via `12` (does not touch the edit buffer). Display mirror fixed (column-major).
+- But every finished SysEx transfer makes the firmware apply the whole sound, which drops notes while the sequencer plays (Peter). Spacing transfers (Protocol page: `gap` 120, `quiet` 1000, `rHot` 200, `rIdle` 1000 ms, localStorage `crema.load`) reduced it but did not cure it.
+- CC path (built and pushed, commit e41c9fc): the editor learns tag-to-CC when a CC from the unit is followed by a readback showing which parameter moved (localStorage `crema.cc`, listed on the Protocol page). Edits to mapped parameters go out as CC only; the rest use SysEx. Map mode (Protocol page) sends no SysEx, repeats the next free CC at 64 every 250 ms, and moves on when the unit sends that CC back. `test/test_cc.py` passes on hardware.
+- Mapped on the unit: CC 20 = Texture Type (`txvr`). Stepped parameters take CC as `round(cc*(steps-1)/127)`. A CC sweep during sequencer playback had no drops. The Crema takes 50 back-to-back CCs fine.
+- Panel moves reach the editor within one read (Type, Shape `ton2`, Animate `fan4`, Variation `fmo4` seen).
+- After one test the Crema dropped off USB (cause unknown). After a power cycle all 139 presets matched the backup.
 
 ## Decisions
-- Repo public, editor on Pages: owner's choice 2026-12-29.
-- The CC map cannot be pushed: no SysEx message writes settings. Plan instead: Peter sets CCs on the unit, the editor learns tag-to-CC by pairing incoming CCs with readbacks, then sends CC for mapped parameters and SysEx for the rest (7-bit only).
-- CC mapping (manual p. 50, verified): turn a dial, Shift+Settings > Map CC > Select, and the next incoming CC is mapped to that dial's parameter. Shift+Settings > Mappings lists and deletes them. Mapped dials send their CC on Send Chan. A SysEx edit does NOT count as the last edited parameter, and any SysEx arriving while the Map CC page is open throws the unit out of it, so the editor must stay silent during mapping. Mappings live in the NVS blob `globals` (namespace `default`, next to `sound-000`…`sound-359`), which no MIDI message reads or writes; offline editing would need ROM download mode and an esptool write.
-- CC 20 is mapped to **Texture Type** (`txvr`) on the unit: the dial moved last before Map CC was Type, not Variation. Stepped parameters take CC as `round(cc*(steps-1)/127)` (tested 0, 1, 64, 126, 127 on Type). A CC sweep during sequencer playback gave no drops (Peter). The Crema takes 50 CCs back to back and still answers; an earlier 53 s sweep was macOS stretching the script's sleeps. It once dropped off USB after a test (cause unknown); after a power cycle all 139 presets matched the backup.
-- Editor CC path (built 2026-12-29): mappings tag->CC are learned when a CC from the unit is followed by a readback that shows which parameter moved, stored in localStorage `crema.cc`, listed on the Protocol page. Edits to mapped parameters go out as CC (no SysEx); the rest still use SysEx. Map mode (Protocol page) sends no SysEx, repeats the next free CC at value 64 every 250 ms, and moves on when the unit sends that CC back. `test/test_cc.py` (needs CC 20 = Type) passes on hardware. Continuous scaling (assumed cc/127) is not yet verified.
-- Do not open the case (screws under the warranty sticker; owner 2026-12-29). So no ROM download mode, no full flash dump and no offline editing of the CC map. CC mappings are made on the unit, with the editor helping (map mode).
-- Never store (`13`) or delete (`14`) presets without Peter's yes for that slot. Never flash a UF2.
+- Repo public, editor on Pages (owner, 2026-12-29).
+- Do not open the case (warranty sticker over the screws; owner). So no ROM download mode, no full flash dump, no offline edit of the CC map. Never flash a UF2.
+- The CC map cannot be read or written over MIDI: it lives in the NVS blob `globals` (namespace `default`, next to `sound-000`…`sound-359`). Mappings are made on the unit with Map CC; the editor helps with map mode.
+- Live edits during playback go through CC where mapped; SysEx is the fallback.
+- Never store (`13`) or delete (`14`) presets without Peter's yes for that slot.
 
 ## Next steps
-1. Peter's verdict on the lower-load build. If it still clicks, find out whether sending or reading causes it (raise `gap`, or turn off following) and tune the defaults.
-2. Rerun `.venv/bin/python test/test_hardware.py` with no other editor tab open.
-3. CC learn and CC sending, once Peter turns CC output on and says where the map is set.
-4. Questions 6 and 7 below, then Rest and Tie in the step editor.
+1. Peter tries map mode on a continuous dial (Variation or Filter), then drags it in the editor while the sequencer plays. Verify continuous scaling (assumed cc/127) and bipolar parameters (Pan, Pitch) over CC.
+2. Offered, awaiting answer: a fixed CC table with standard numbers (e.g. cutoff 74, avoid it in MPE mode) instead of the next free number, as winihh/protein-editor does.
+3. Find out why the Crema dropped off USB once (watch for it; it happened right after CC tests mixed with SysEx reads).
+4. Value formats (open question 2), Rest and Tie (3).
+5. Fix the flaky simulator tests.
 
 ## Open questions
-1. Does an editor edit audibly change the sound (expected yes; readback confirms the values)?
-2. Where is CC output and the CC map set on the unit, and which parameters can be mapped?
-3. Value formats: Lines Attack, Decay, Detune and Glide show 0.00–1.00 because their curves are not decoded. Compare with the unit and fix `FM`.
-4. How Rest and Tie are stored in sequencer steps: program them, dump, compare.
-5. Do SHIFT functions and preset changes on the unit reach the editor?
+1. Does a CC to a continuous parameter set exactly cc/127? Are bipolar and list values handled right (Protein needed firmware 1.03 for that)?
+2. Value formats: Lines Attack, Decay, Detune and Glide show 0.00–1.00 because their curves are not decoded. Compare with the unit and fix `FM`.
+3. How Rest and Tie are stored in sequencer steps: program them, dump, compare.
+4. Do SHIFT functions and preset changes on the unit reach the editor?
 
 ## Gotchas
-- Two clients on the Crema at once (two editor tabs, or the editor plus `probe.py` or a test) fight over the transfer ID: edits get no reply and fall back to full dumps. Close the others first.
-- Web MIDI needs Chrome or Edge, and a secure origin (https or localhost); Playwright cannot grant MIDI to `file://`.
+- CC mapping on the unit: the dial moved LAST before Shift+Settings > Map CC gets the next incoming CC. A SysEx edit does not count as "last edited", and any SysEx arriving while Map CC is open closes that page. Mapped dials send their CC on Send Chan (MIDI Out page).
+- Each new mapping sets its parameter to the CC value being sent (64), so map with the sequencer stopped.
+- Two clients on the Crema at once (two editor tabs, or the editor plus `probe.py` or a test) fight over the transfer ID. Close the others first.
+- macOS stretches `time.sleep` in background scripts (a 16 s CC sweep took 53 s); do not read that as the unit being slow.
+- Web MIDI needs Chrome or Edge and a secure origin (https or localhost); Playwright cannot grant MIDI to `file://`.
 - Opening a file or preset with Live on replaces the unit's unsaved edit buffer.
-- Packet `seq = 1` resets every parameter to default; a one-parameter dump with seq 1 wipes the sound.
-- `test/test_editor.py`: "Live off isolates both sides" and "Live on sends offline edits" fail now and then (simulator timing, seen before the load changes too).
-- Librarian drops are only planned until Write is pressed twice; writing saves `crema-before-changes.syx` first.
+- Packet `seq = 1` resets every parameter to default.
+- `test/test_editor.py`: "Live off isolates both sides" and "Live on sends offline edits" fail now and then (simulator timing, seen before today's changes too).
+- Prior art: winihh/protein-editor, pzuzarte/protein-grid (Protein) map CCs the same manual way; nobody avoids it.
 - Edit `re/editor.tpl.html`, then `python3 re/build.py`; never edit `crema-editor.html` by hand.
 
 ## Protocol
@@ -124,6 +127,7 @@ Taken from the manual (pages 21 to 39) and the firmware's knob tables. Shift fun
 - `re/editor.tpl.html`: its source. Edit this, then run `python3 re/build.py`.
 - `probe.py`: hardware check. `--sim` runs it without hardware.
 - `test/test_editor.py`: browser test against the simulator (`pip install playwright`, uses installed Chrome). Sets the old fast timings through localStorage.
+- `test/test_cc.py`: CC path on the real Crema (needs CC 20 = Type); restores the sound.
 - `test/test_hardware.py`: the editor in Chrome against the real Crema over Web MIDI (served on localhost so MIDI can be granted). Edit buffer only; restores the sound. Output in `test/hw-out/` (ignored).
 - `re/unuf2.py`: `python3 re/unuf2.py CREMA.UF2 payload.bin`.
 - `re/xdis.py`: `python3 re/xdis.py payload.bin 0x420229b8 0x100` (`pip install 'capstone>=6'`). Data between functions can throw it out of step; shift the start by a byte or two.
