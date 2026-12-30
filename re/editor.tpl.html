@@ -40,6 +40,7 @@ section h2{font-size:14px;margin:0 0 12px;color:var(--ink);font-weight:600;displ
 .screw{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#3a3c3e,#161718 70%);box-shadow:inset 0 1px 2px rgba(0,0,0,.9),0 1px 0 rgba(255,255,255,.07);pointer-events:none}
 .screw::before,.screw::after{content:'';position:absolute;left:3px;top:6px;width:8px;height:2px;background:#060606;border-radius:1px}.screw::after{transform:rotate(90deg)}
 .lip{position:relative}.xlogo{position:absolute;right:42px;top:6px;font:800 italic 26px/34px 'Avenir Next','Helvetica Neue',sans-serif;letter-spacing:1px;color:#7f6458;text-shadow:0 1px 0 rgba(255,255,255,.22),0 -1px 0 rgba(0,0,0,.25)}
+a.sup{font-size:12px;color:inherit;opacity:.8;margin-right:10px;padding:2px 8px;border:1px solid currentColor;border-radius:10px;text-decoration:none}a.sup:hover{opacity:1}
 h1 small{font-size:.55em;font-weight:400;letter-spacing:.5px;opacity:.65;margin-left:4px}
 .face svg.env{pointer-events:none;overflow:visible}
 .oled{background:#0b0d0f;border:1px solid #55585a;border-radius:4px;padding:10px 14px;color:var(--cream);font-family:ui-monospace,Menlo,monospace}.oled b{display:block;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.face select,.face .seg button{min-height:28px;padding:3px 8px;font-size:13px}
@@ -52,7 +53,7 @@ pre{font:12px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wra
 .note{color:var(--mut);max-width:70ch;margin:0 0 10px}label.c{display:inline-flex;gap:6px;align-items:center;color:var(--mut)}label.c input{min-height:0}
 .warn{margin-top:8px;padding:4px 10px;border-left:3px solid #e0a040;background:rgba(224,160,64,.12);color:#f0c070;font-size:13px}
 </style></head><body>
-<header><div class="row"><h1>WALDORF CREMA EDITOR <small>by xrcst</small></h1>
+<header><div class="row"><h1>WALDORF CREMA EDITOR <small>by xrcst</small></h1><a class="sup" href="https://xrcst.com/support/index.html" target="_blank" rel="noopener" title="Support xrcst">Support me</a>
 <button id="conn">Connect MIDI</button><select id="port" aria-label="Device"><option value="">No device</option></select>
 <button id="get" disabled title="Read the sound from the Crema now">Read now</button><label class="c" title="Read the sound from the Crema at this interval to pick up dial moves on the unit. Each read makes the Crema send the whole sound; raise the interval if notes drop."><input type="checkbox" id="auto">Auto read</label><input type="number" id="every" min="0.2" max="60" step="0.1" aria-label="Seconds between automatic reads" style="width:4.5em"><span class="u">s</span><button id="send" disabled>Send sound</button>
 <label class="c" title="Edits go to the Crema, and knobs you turn on the Crema show up here"><input type="checkbox" id="live" checked>Live</label><span class="sp"></span>
