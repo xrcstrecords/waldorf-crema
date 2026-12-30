@@ -53,7 +53,7 @@ pre{font:12px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wra
 .note{color:var(--mut);max-width:70ch;margin:0 0 10px}label.c{display:inline-flex;gap:6px;align-items:center;color:var(--mut)}label.c input{min-height:0}
 .warn{margin-top:8px;padding:4px 10px;border-left:3px solid #e0a040;background:rgba(224,160,64,.12);color:#f0c070;font-size:13px}
 </style></head><body>
-<header><div class="row"><h1>WALDORF CREMA EDITOR <small>by xrcst</small></h1><a class="sup" href="https://xrcst.com/support/index.html" target="_blank" rel="noopener" title="Support xrcst">Support me</a>
+<header><div class="row"><h1>WALDORF CREMA EDITOR <small>by xrcst</small></h1><a class="sup" href="https://xrcst.com/support/index.html" target="_blank" rel="noopener" title="Support xrcst">Support me</a><a class="sup" href="https://github.com/xrcstrecords/waldorf-crema" target="_blank" rel="noopener" title="Source code and issues on GitHub">GitHub</a>
 <button id="conn">Connect MIDI</button><select id="port" aria-label="Device"><option value="">No device</option></select>
 <button id="get" disabled title="Read the sound from the Crema now">Read now</button><label class="c" title="Read the sound from the Crema at this interval to pick up dial moves on the unit. Each read makes the Crema send the whole sound; raise the interval if notes drop."><input type="checkbox" id="auto">Auto read</label><input type="number" id="every" min="0.2" max="60" step="0.1" aria-label="Seconds between automatic reads" style="width:4.5em"><span class="u">s</span><button id="send" disabled>Send sound</button>
 <label class="c" title="Edits go to the Crema, and knobs you turn on the Crema show up here"><input type="checkbox" id="live" checked>Live</label><span class="sp"></span>
